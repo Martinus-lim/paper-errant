@@ -1,0 +1,13 @@
+{
+  "device": "mobile",
+  "genres": [
+    "puzzle",
+    "arcade"
+  ],
+  "orientation": "any",
+  "multiplayer": false,
+  "summary": "First release",
+  "description": "You are a knight's oath folded into a paper plane. A plane cannot climb by itself, so ride the wind: dash into bellows, weather vanes, windmills and bells to switch winds on and bend them into a path to the exit. Hide from hawks and archers, keep your combo to refill dashes, and pick folds that change how you fly. 15 puzzle rooms in 3 regions, then an endless Long Road. Leaderboard, tutorial and 4 languages. Low-poly art, handwriting and sound are all made in code.",
+  "serveDir": "/game",
+  "requestedAt": "2026-12-26T11:32:29Z"
+}
