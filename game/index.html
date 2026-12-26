@@ -1512,7 +1512,7 @@ const CONFIG = {
   /* permanent upgrades: price and effect per level */
   UP: { spare: { cost: [80, 240], v: [1, 2] }, quill: { cost: [120, 320], v: [.8, .65] }, fuse: { cost: [60, 200], v: [1, 2] }, prefold: { cost: [260], v: [1] }, net: { cost: [160, 420], v: [1, 2] } },
   /* tutorial and guidance */
-  TIP_AFTER: 30, READ_T: 6, NODASH_GAP: 6, PAIR_ODDS: .75, STUBBORN: 3, PREVIEW_T: .8, AIM_LEAD: .2,
+  TIP_AFTER: 30, READ_T: 6, GUIDE_LOCK: .2, GUIDE_HOLD: .5, NODASH_GAP: 6, PAIR_ODDS: .75, STUBBORN: 3, PREVIEW_T: .8, AIM_LEAD: .2,
   /* flow (seconds) */
   ENTER_T: .6, CLEAR_T: .7, FALL_T: .9, LOCK_IN: .4, STEP_MAX: 5
 };
@@ -1583,6 +1583,31 @@ const TEXTS = [
   ['tut.1-3.go', '숨었어요! 구름 속으로 벽 밑을 지나 오른쪽으로 가요', 'Hidden! Go right through the cloud, under the wall', '隠れた! 雲の中で壁の下をくぐり、右へ行こう', '藏好啦! 在云里从墙下穿过去，往右飞吧'],
   ['tut.1-3.go2', '숨었어요! 구름을 따라 오른쪽으로 가요', 'Hidden! Stay in the cloud and go right', '隠れた! 雲の中を右へ進もう', '藏好啦! 顺着云往右飞吧'],
   ['tut.1-3.fail', '위쪽은 매가 봐요. 흰 구름 속으로 낮게 지나가요', 'The hawk sees the high way. Fly low through the cloud', '上は鷹に見えるよ。白い雲の中を低く飛ぼう', '上面会被鹰看见。从白云里低飞过去吧'],
+  /* the lessons that stop: what to press now, and why (22_guide.js) */
+  ['g.1-1.1.k', '위 키를 꾹! 바람이 문 높이까지 올려 줘요', 'Hold UP! The wind lifts you to the door', '上キーを長押し! 風が扉の高さまで運ぶよ', '按住上键! 风会把你送到门那么高'],
+  ['g.1-1.1.t', '위로 밀고 꾹! 바람이 문 높이까지 올려 줘요', 'Push UP and hold! The wind lifts you to the door', '上へ倒したまま! 風が扉の高さまで運ぶよ', '向上推住! 风会把你送到门那么高'],
+  ['g.out.k', '문 높이예요! 오른쪽 키를 꾹 눌러 문으로 가요', 'Door height! Hold RIGHT to fly to the door', '扉の高さだよ! 右キーを長押しで扉へ', '到门的高度啦! 按住右键飞向门'],
+  ['g.out.t', '문 높이예요! 오른쪽으로 밀고 꾹, 문으로 가요', 'Door height! Push RIGHT and hold to reach the door', '扉の高さだよ! 右へ倒したまま扉へ', '到门的高度啦! 向右推住，飞向门'],
+  ['g.1-2.1.k', '아래 키를 꾹! 풀무를 치러 내려가요', 'Hold DOWN! Dive to the bellows', '下キーを長押し! ふいごまで降りよう', '按住下键! 飞下去撞风箱'],
+  ['g.1-2.1.t', '아래로 밀고 꾹! 풀무를 치러 내려가요', 'Push DOWN and hold! Dive to the bellows', '下へ倒したまま! ふいごまで降りよう', '向下推住! 飞下去撞风箱'],
+  ['g.1-2.2.k', '지금 Space! 대시로 풀무를 치면 바람이 불어요', 'Space now! Dash into the bellows to make wind', '今だ、Space! ふいごにダッシュで風が吹くよ', '现在按空格! 冲刺撞风箱就会起风'],
+  ['g.1-2.2.t', '지금 톡! 대시로 풀무를 치면 바람이 불어요', 'Tap now! Dash into the bellows to make wind', '今だ、タップ! ふいごにダッシュで風が吹くよ', '现在点一下! 冲刺撞风箱就会起风'],
+  ['g.1-2.3.k', '위 키를 꾹! 방금 켠 바람을 타고 올라요', 'Hold UP! Ride the wind you just made', '上キーを長押し! 起こした風に乗って昇ろう', '按住上键! 乘着刚吹起的风上升'],
+  ['g.1-2.3.t', '위로 밀고 꾹! 방금 켠 바람을 타고 올라요', 'Push UP and hold! Ride the wind you just made', '上へ倒したまま! 起こした風に乗って昇ろう', '向上推住! 乘着刚吹起的风上升'],
+  ['g.1-3.1.k', '매가 봤어요! 아래 키를 꾹, 구름 속은 못 봐요', 'The hawk sees you! Hold DOWN: clouds hide you', '鷹に見つかった! 下キーを長押し、雲の中は見えないよ', '被鹰看见了! 按住下键，躲进云里它就看不见'],
+  ['g.1-3.1.t', '매가 봤어요! 아래로 밀고 꾹, 구름 속은 못 봐요', 'The hawk sees you! Push DOWN: clouds hide you', '鷹に見つかった! 下へ倒したまま、雲の中は見えないよ', '被鹰看见了! 向下推住，躲进云里它就看不见'],
+  ['g.1-3.2.k', '매가 놓쳤어요! 위 키를 꾹, 바람을 타고 올라요', 'You lost the hawk! Hold UP and ride the wind', '鷹をまいたよ! 上キーを長押しで風に乗ろう', '甩掉鹰啦! 按住上键，乘风上升'],
+  ['g.1-3.2.t', '매가 놓쳤어요! 위로 밀고 꾹, 바람을 타고 올라요', 'You lost the hawk! Push UP and ride the wind', '鷹をまいたよ! 上へ倒したまま風に乗ろう', '甩掉鹰啦! 向上推住，乘风上升'],
+  ['g.1-4.1.k', '지금 Space! 대시로 맞바람을 뚫어요', 'Space now! Dash through the headwind', '今だ、Space! ダッシュで向かい風を抜けよう', '现在按空格! 用冲刺穿过逆风'],
+  ['g.1-4.1.t', '지금 톡! 대시로 맞바람을 뚫어요', 'Tap now! Dash through the headwind', '今だ、タップ! ダッシュで向かい風を抜けよう', '现在点一下! 用冲刺穿过逆风'],
+  ['g.1-4.2.k', '위 키를 꾹! 문이 높으니 바람을 타고 올라요', 'Hold UP! The door is high, so ride the wind', '上キーを長押し! 扉は高いから風で昇ろう', '按住上键! 门很高，乘风上去吧'],
+  ['g.1-4.2.t', '위로 밀고 꾹! 문이 높으니 바람을 타고 올라요', 'Push UP and hold! The door is high, so ride the wind', '上へ倒したまま! 扉は高いから風で昇ろう', '向上推住! 门很高，乘风上去吧'],
+  ['g.1-4.3.k', '문 높이예요! 오른쪽 키를 꾹 눌러 바람에서 나가요', 'Door height! Hold RIGHT to leave the wind', '扉の高さだよ! 右キーを長押しで風から出よう', '到门的高度啦! 按住右键，飞出这股风'],
+  ['g.1-4.3.t', '문 높이예요! 오른쪽으로 밀고 꾹, 바람에서 나가요', 'Door height! Push RIGHT and hold to leave the wind', '扉の高さだよ! 右へ倒したまま風から出よう', '到门的高度啦! 向右推住，飞出这股风'],
+  ['g.1-4.4.k', '지금 Space! 한 번 더 뚫으면 바로 문이에요', 'Space now! Dash once more, the door is right there', '今だ、Space! もう一度抜ければ、すぐ扉だよ', '现在按空格! 再冲破一次，门就在眼前'],
+  ['g.1-4.4.t', '지금 톡! 한 번 더 뚫으면 바로 문이에요', 'Tap now! Dash once more, the door is right there', '今だ、タップ! もう一度抜ければ、すぐ扉だよ', '现在点一下! 再冲破一次，门就在眼前'],
+  ['g.keep.k', '떼지 말고 계속 꾹! 조금만 더 가면 돼요', 'Keep holding! Just a little farther', 'はなさずに長押し! もう少しだよ', '别松开，继续按住! 就快到了'],
+  ['g.keep.t', '떼지 말고 계속 꾹! 조금만 더 가면 돼요', 'Keep holding! Just a little farther', 'はなさずそのまま! もう少しだよ', '别松手，继续推住! 就快到了'],
   ['tut.assist', '이번에는 조금 쉽게 펼쳐 두었어요', 'We made this one a little easier', '今度は少しやさしくしたよ', '这次稍微简单一点啦'],
   ['tut.free', '괜찮아요! 여기서는 몇 번이고 다시 접어요', 'No worries! Refold as often as you like here', '大丈夫! ここでは何度でも折り直せるよ', '没关系! 这里可以一直重新折'],
   ['tut.stub.up', '아래로만 가면 떨어져요. 위로 떠 봐요', 'Diving makes you fall. Try floating up', '下ばかりだと落ちちゃうよ。上へ浮こう', '一直往下会掉哦。试试向上漂吧'], ['tut.stub.right', '문은 오른쪽에 있어요!', 'The door is on the right!', '扉は右だよ!', '门在右边哦!'],
@@ -1653,7 +1678,7 @@ const comma = n => String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 /* 15 rooms x 3 variants. Pure data + maker + lint. dir: 0 right, 1 down, 2 left, 3 up.
    wind: need = gate words that must all hold ('b' device runs, 'v:1' vane points to its option 1), cyc = [on, off, phase] s.  device: t = seconds it runs (0 = for ever), dirs = vane options, n = bell steps (chimneys), lit = brazier gate.
    cover: by = wind that unfolds a banner, mv = [amplitude, period, phase] drifting cloud, box = [xmin, xmax, ymin, ymax] smoke pushed by the wind.  watcher: mv = patrol, sw = sweep.  pat = the extra hawk of lap 3: [x, phase, y, amplitude].
-   plan = the intended solution: read by the test bots, and by View to know the last gate. */
+   guide = the stop-and-press lesson of the room (words: 22_guide.js).  plan = the intended solution: read by the test bots, and by View to know the last gate. */
 const Rooms = (() => {
   const C = CONFIG, D = {}, U = Math.PI / 2, L = Math.PI;
   const W = (id, kind, x, y, w, h, dir, pow, o) => Object.assign({ id: id, kind: kind, x: x, y: y, w: w, h: h, dir: dir, pow: pow }, o), V = (id, kind, x, y, o) => Object.assign({ id: id, kind: kind, x: x, y: y }, o), S = (kind, x, y, w, h) => ({ kind: kind, x: x, y: y, w: w, h: h });
@@ -1662,19 +1687,23 @@ const Rooms = (() => {
   const R = (id, v, o) => { D[id + v] = o; };
   /* ---- region 1: the outer wall ---- */
   R('1-1', 'A', { entry: 300, door: [100, 200], winds: [up('a', 380, 105, 140, 120)], devs: [fire('f', 450)], rings: [ring(450, 250), ring(600, 140)], plan: [{ lift: 'a', until: 122 }],
+    guide: [{ key: 'up', at: { in: 'a', x: 405 }, until: { top: 155 }, see: ['a'], txt: 'g.1-1.1' }, { key: 'right', at: {}, until: { x: 528 }, see: ['door'], txt: 'g.out' }],
     assist: [{ winds: [up('a', 340, 105, 220, 130)] }, { door: [60, 240], winds: [up('a', 300, 65, 330, 150)] }] });
   R('1-1', 'B', { entry: 330, door: [100, 200], solids: [S('tower', 440, 345, 120, 135)], winds: [up('a', 170, 215, 130, 115), W('b', 'draft', 430, 88, 140, 257, 3, 105)], devs: [fire('f', 235), fire('g', 500, 311)], rings: [ring(235, 290), ring(365, 250), ring(500, 190)], plan: [{ lift: 'a', until: 240 }, { lift: 'b', until: 120 }] });
   R('1-1', 'C', { entry: 310, door: [100, 200], winds: [up('a', 405, 95, 110, 125)], devs: [fire('f', 460)], rings: [ring(460, 325), ring(460, 220), ring(610, 140)], plan: [{ lift: 'a', until: 115 }] });
   R('1-2', 'A', { entry: 215, door: [72, 172], winds: [up('a', 250, 68, 150, 180, { need: ['b'] })], devs: [V('b', 'bellows', 320, 340, { t: C.BELLOWS_T })], rings: [ring(325, 200), ring(560, 130)], plan: [{ hit: 'b' }, { lift: 'a', until: 92 }],
+    guide: [{ key: 'down', at: { x: 150 }, until: { aim: 'b' }, see: ['b'], txt: 'g.1-2.1' }, { key: 'dash', at: { aim: 'b' }, see: ['b'], txt: 'g.1-2.2' }, { key: 'up', at: { in: 'a', left: .94 }, until: { top: 145 }, see: ['a'], txt: 'g.1-2.3' }, { key: 'right', at: {}, until: { x: 408 }, see: ['door'], txt: 'g.out' }],
     devMul: 1.2,
     assist: [{ devMul: 1.7, winds: [up('a', 235, 68, 180, 185, { need: ['b'] })], devs: [V('b', 'bellows', 320, 340, { t: 7 })] }, { anyDash: true, devMul: 2.2, winds: [up('a', 200, 62, 260, 190, { need: ['b'] })], devs: [V('b', 'bellows', 320, 340, { t: 12 })], door: [60, 220] }] });
   R('1-2', 'B', { entry: 295, door: [74, 170], solids: [S('tower', 430, 284, 100, 196)], winds: [up('a', 135, 165, 130, 170, { need: ['b'] }), W('c', 'draft', 410, 66, 140, 218, 3, 170, { need: ['d'] })], devs: [V('b', 'bellows', 200, 315, { t: 6.5 }), V('d', 'bellows', 480, 249, { t: 6 })], rings: [ring(355, 215)], plan: [{ hit: 'b' }, { lift: 'a', until: 195 }, { hit: 'd' }, { lift: 'c', until: 94 }] });
   R('1-2', 'C', { pat: [300, 0.8], entry: 175, door: [66, 164], winds: [up('a', 270, 60, 140, 185, { need: ['b'] })], devs: [V('b', 'bellows', 340, 338, { t: 3 })], rings: [ring(195, 280), ring(340, 180)], plan: [{ hit: 'b' }, { lift: 'a', until: 84 }] });
   R('1-3', 'A', { entry: 150, door: [82, 178], solids: [S('wall', 340, 0, 34, 325), S('ledge', 262, 250, 78, 22)], winds: [up('a', 374, 74, 120, 160)], devs: [fire('f', 434)], covers: [cloud(115, 280, 218, 125)], watchers: [hawk(195, 40, .72, 360)], rings: [ring(240, 345), ring(434, 230)], plan: [{ go: [250, 335] }, { go: [378, 372] }, { lift: 'a', until: 100 }],
+    guide: [{ key: 'down', at: { seen: .1 }, until: { low: 345 }, see: ['hawk', 'cover'], txt: 'g.1-3.1' }, { key: 'up', at: { in: 'a', x: 402 }, until: { top: 155 }, see: ['a'], txt: 'g.1-3.2' }, { key: 'right', at: {}, until: { x: 500 }, see: ['door'], txt: 'g.out' }],
     assist: [{ solids: [S('wall', 340, 0, 34, 290)], covers: [cloud(100, 230, 235, 200)] }, { solids: [], winds: [], devs: [], plan: [], rings: [ring(440, 245)], door: [130, 425], covers: [cloud(150, 90, 470, 230)] }] });
   R('1-3', 'B', { entry: 150, door: [82, 178], solids: [S('wall', 340, 0, 34, 325), S('ledge', 262, 250, 78, 22)], winds: [W('a', 'draft', 374, 74, 120, 336, 3, 160)], devs: [fire('f', 434)], covers: [cloud(125, 245, 185, 160, { mv: [45, 8, .75] })], watchers: [hawk(195, 40, .68, 360)], rings: [ring(240, 345), ring(434, 230)], plan: [{ go: [250, 335] }, { go: [378, 372] }, { lift: 'a', until: 100 }] });
   R('1-3', 'C', { pat: [300, 0.65], entry: 160, door: [82, 178], solids: [S('wall', 366, 0, 34, 325), S('ledge', 244, 246, 122, 22)], winds: [W('a', 'draft', 400, 74, 120, 336, 3, 160, { ph: 1.8 })], devs: [fire('f', 460)], covers: [cloud(80, 260, 108, 135), cloud(226, 280, 138, 130)], watchers: [hawk(195, 40, .72, 360)], rings: [ring(215, 346), ring(460, 230)], plan: [{ go: [150, 330] }, { burst: 172 }, { go: [404, 372] }, { lift: 'a', until: 100 }] });
-  R('1-4', 'A', { entry: 285, door: [80, 175], winds: [W('k', 'curtain', 200, -40, 60, 560, 2, 320), up('a', 340, 72, 130, 160), W('q', 'curtain', 585, -40, 60, 560, 2, 320)], devs: [fire('f', 405)], rings: [ring(315, 285), ring(405, 180)], plan: [{ pierce: 'k' }, { lift: 'a', until: 98 }, { pierce: 'q' }] });
+  R('1-4', 'A', { entry: 285, door: [80, 175], winds: [W('k', 'curtain', 200, -40, 60, 560, 2, 320), up('a', 340, 72, 130, 160), W('q', 'curtain', 585, -40, 60, 560, 2, 320)], devs: [fire('f', 405)], rings: [ring(315, 285), ring(405, 180)], plan: [{ pierce: 'k' }, { lift: 'a', until: 98 }, { pierce: 'q' }],
+    guide: [{ key: 'dash', at: { x: 172 }, see: ['k'], txt: 'g.1-4.1' }, { key: 'up', at: { in: 'a', x: 366 }, until: { top: 155 }, see: ['a'], txt: 'g.1-4.2' }, { key: 'right', at: {}, until: { x: 478 }, see: ['q'], txt: 'g.1-4.3' }, { key: 'dash', at: { x: 556 }, see: ['q', 'door'], txt: 'g.1-4.4' }] });
   R('1-4', 'B', { entry: 290, door: [80, 180], winds: [W('k', 'curtain', 160, -40, 60, 560, 2, 320), W('q', 'curtain', 330, -40, 60, 560, 2, 320), up('a', 490, 72, 150, 160)], devs: [fire('f', 565)], rings: [ring(280, 300)], plan: [{ pierce: 'k' }, { pierce: 'q' }, { lift: 'a', until: 98 }] });
   R('1-4', 'C', { entry: 270, door: [80, 180], winds: [W('k', 'curtain', 180, -40, 70, 560, 2, 320), up('a', 450, 70, 150, 175, { need: ['b'] })], devs: [V('b', 'bellows', 520, 335, { t: 5 })], rings: [ring(330, 300), ring(520, 200)], plan: [{ pierce: 'k' }, { hit: 'b' }, { lift: 'a', until: 98 }] });
   R('1-5', 'A', { pat: [420, 0.35], entry: 345, door: [72, 168], solids: [S('tower', 350, 265, 120, 215), S('wall', 590, 180, 36, 300)], winds: [up('a', 120, 160, 135, 175, { need: ['b'] }), W('c', 'draft', 345, 66, 130, 199, 3, 135)], devs: [V('b', 'bellows', 188, 335, { t: 5 }), fire('f', 410, 231)], covers: [{ kind: 'banner', x: 480, y: 68, w: 170, h: 135, by: 'c' }], watchers: [hawk(545, 34, .62, 260)], rings: [ring(300, 200)], plan: [{ hit: 'b' }, { lift: 'a', until: 180 }, { lift: 'c', until: 90 }] });
@@ -1720,7 +1749,7 @@ const Rooms = (() => {
   /* make('1-2', 'A', assist 0|1|2) -> a frozen-in-practice definition */
   function make(id, v, as) {
     v = D[id + v] ? v : 'A'; as = as || 0; const key = id + v + as; if (cache[key]) return cache[key]; const b = D[id + v]; if (!b) return null; let q = b; for (let i = 0; i < as && b.assist && i < b.assist.length; i++) q = Object.assign({}, q, b.assist[i]);
-    return cache[key] = { id: id, v: v, key: key, region: +id[0] - 1, n: +id[2] - 1, entry: { x: 20, y: q.entry }, door: { y0: q.door[0], y1: q.door[1] }, solids: q.solids || [], winds: q.winds || [], devs: q.devs || [], shutters: q.shutters || [], rings: q.rings || [], covers: q.covers || [], watchers: q.watchers || [], plan: q.plan || [], anyDash: !!q.anyDash, devMul: q.devMul || 1, storm: STORM[id] ? STORM[id]['ABC'.indexOf(v)] : 1, pat: q.pat || [360, .1], assists: b.assist ? b.assist.length : 0, seed: hashStr(key) };
+    return cache[key] = { id: id, v: v, key: key, region: +id[0] - 1, n: +id[2] - 1, entry: { x: 20, y: q.entry }, door: { y0: q.door[0], y1: q.door[1] }, solids: q.solids || [], winds: q.winds || [], devs: q.devs || [], shutters: q.shutters || [], rings: q.rings || [], covers: q.covers || [], watchers: q.watchers || [], plan: q.plan || [], guide: as ? [] : q.guide || [], anyDash: !!q.anyDash, devMul: q.devMul || 1, storm: STORM[id] ? STORM[id]['ABC'.indexOf(v)] : 1, pat: q.pat || [360, .1], assists: b.assist ? b.assist.length : 0, seed: hashStr(key) };
   }
   /* the picture behind the title: one column and one tailwind in the part of the sky that is free. x0..x1, y0..y1 in room units. mid = where the plane should be before / after the climb */
   function scene(region, x0, x1, y0, y1) {
@@ -1783,7 +1812,14 @@ const Layout = (() => {
     const per = Math.min(n, cols * rowsFit), pages = Math.max(1, Math.ceil(n / per)), rows = Math.ceil(per / cols), w = Math.min(o.maxW || 1e9, (b.w - g * (cols - 1)) / cols), h = Math.min(o.maxH || 1e9, (b.h - g * (rows - 1)) / rows), x0 = b.x + (b.w - w * cols - g * (cols - 1)) / 2, y0 = b.y + (o.top ? 0 : (b.h - h * rows - g * (rows - 1)) / 2);
     return { cols: cols, rows: rows, per: per, pages: pages, w: w, h: h, cell(i) { const q = i % per, r = Math.floor(q / cols), last = Math.min(per, n - Math.floor(i / per) * per), inRow = Math.min(cols, last - r * cols), sh = (cols - inRow) * (w + g) / 2; return box(x0 + sh + (q % cols) * (w + g), y0 + r * (h + g), w, h); } };
   }
-  return { compute: compute, title: title, grid: grid, box: box };
+  /* the best spot for a box w x h inside b, near (px, py). avoid = [{x, y, w, h, c}]: c = how much it hurts to cover it */
+  function place(w, h, b, avoid, px, py) {
+    let best = null; const nx = 24, ny = 16, X = Math.max(0, b.w - w), Y = Math.max(0, b.h - h);
+    for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) {
+      const x = b.x + X * i / nx, y = b.y + Y * j / ny; let v = Math.hypot(Math.max(x - px, 0, px - x - w), Math.max(y - py, 0, py - y - h)) * .5 + Math.abs(y + h / 2 - py) * .12; for (const a of avoid) { const ox = Math.min(x + w, a.x + a.w) - Math.max(x, a.x), oy = Math.min(y + h, a.y + a.h) - Math.max(y, a.y); if (ox > 0 && oy > 0) v += a.c * (20 + Math.sqrt(ox * oy)); } if (!best || v < best.v) best = { x: x, y: y, w: w, h: h, v: v };
+    } return best;
+  }
+  return { place: place, compute: compute, title: title, grid: grid, box: box };
 })();
 
 /* ---- dev/20_sim.js ---- */
@@ -1961,7 +1997,7 @@ const Sim = (() => {
   function copy(T, S) { const w = T.winds || [], d = T.devs || [], q = T.shuts || [], r = T.rings || [], c = T.covers || [], v = T.watch || [], P = T.P || {}, l = {}; flat(T, S); T.P = flat(P, S.P); T.winds = list(w, S.winds); T.devs = list(d, S.devs); T.shuts = list(q, S.shuts); T.rings = list(r, S.rings); T.covers = list(c, S.covers); T.watch = list(v, S.watch); T.links = flat(l, S.links); T.ev = []; T.mute = true; return T; }
   const T1 = {}, T2 = {}, HOLD = { ix: 0, iy: 0, dash: false };
   /* glide line: the points of the next PREVIEW_T seconds with the input held now */
-  function preview(S, inp, pts, n) { if (S.out) return 0; copy(T1, S); HOLD.ix = inp.ix; HOLD.iy = inp.iy; HOLD.dash = false; let k = 0; for (let i = 0; i < n && !T1.out; i++) { step(T1, HOLD); pts[k * 2] = T1.P.x; pts[k * 2 + 1] = T1.P.y; k++; if (T1.P.touch) break; } return k; }
+  function preview(S, inp, pts, n) { if (S.out) return 0; copy(T1, S); HOLD.ix = inp.ix; HOLD.iy = inp.iy; let k = 0; for (let i = 0; i < n && !T1.out; i++) { HOLD.dash = i === 0 && inp.go === true; step(T1, HOLD); pts[k * 2] = T1.P.x; pts[k * 2 + 1] = T1.P.y; k++; if (T1.P.touch) break; } return k; }
   /* the device a dash would hit if pressed now and also AIM_LEAD later. -1 = none */
   function aim(S, inp) {
     const P = S.P; if (S.out || P.ch <= 0 || P.dashT > 0 || P.stun > 0) return -1; if (S.def.anyDash) for (let j = 0; j < S.devs.length; j++) if (canHit(S.devs[j])) return j; let near = false; for (const d of S.devs) if (canHit(d) && Math.abs(d.x - P.x) < 230 && Math.abs(d.y - P.y) < 150) near = true; if (!near) return -1;
@@ -1972,28 +2008,61 @@ const Sim = (() => {
   return { updraft: updraft, create: create, step: step, windAt: windAt, gain: gain, inCone: inCone, sees: sees, rays: rays, cut: cut, struck: struck, preview: preview, aim: aim, hash: hash, copy: copy, mods: mods, canHit: canHit, devR: devR, regenT: regenT, UP: UP };
 })();
 
+/* ---- dev/22_guide.js ---- */
+/* The stop-and-press lessons of 1-1 .. 1-4 (layout A). Pure: the steps are data (Rooms, `guide`), the moment to stop is asked from the Sim, never from a clock.
+   A step waits until `at` holds, then the world stands still until its key is pressed anew, or, for a direction, has been kept down for GUIDE_HOLD s (someone who was early). Whatever else is down at the same time changes nothing; of two opposite keys the later one counts, as in flight. 'dash' acts once and always needs a new press; a direction flies while it is held and until `until` holds, and stands again when it is let go.
+   Between the steps the plane only glides: nothing else is let through, so doing what the picture says always reaches the door.
+   at / until words: x = P.x >= , top = P.y <= , low = P.y >= , in = inside that rising wind (and blowing), left = that wind has at most this part of its time left (so its picture has come up), aim = a dash now hits that device, seen = the first watcher has noticed (0..1).  see = what stays bright. */
+const Guide = (() => {
+  const IDS = ['1-1', '1-2', '1-3', '1-4'], DIRS = ['up', 'down', 'left', 'right'], IDLE = { ix: 0, iy: 0, dash: false }, KEY = { up: { ix: 0, iy: -1, dash: false }, down: { ix: 0, iy: 1, dash: false }, left: { ix: -1, iy: 0, dash: false }, right: { ix: 1, iy: 0, dash: false }, dash: { ix: 0, iy: 0, dash: true } };
+  const DASH = { ix: 0, iy: 0, dash: false, go: true };   /* for the glide line: with a dash now */
+  /* a room is taught while its stamp is missing, or when the player asked to see the lessons again */
+  const wants = (sv, id) => IDS.indexOf(id) >= 0 && (sv.show.indexOf(id) >= 0 || (!sv.free && sv.stamps.indexOf(id) < 0)), left = sv => IDS.filter(id => wants(sv, id));
+  const create = def => ({ steps: def.guide || [], i: 0, on: false, run: false, keep: false, t0: 0, wrongT: -9, heldT: 0, fill: 0, base: null, seen: 0, stops: 0 });
+  function cond(S, q) {
+    const P = S.P; if (P.stun > 0 || P.dashT > 0) return false; if (q.x !== undefined && P.x < q.x) return false; if (q.top !== undefined && P.y > q.top) return false; if (q.low !== undefined && P.y < q.low) return false; if (q.seen !== undefined && !(S.watch[0] && S.watch[0].m >= q.seen)) return false;
+    if (q.in) { const w = S.winds.find(v => v.id === q.in); if (!w || w.g <= CONFIG.HOLD_G || P.x < w.x + 14 || P.x > w.x + w.w - 14 || P.y < w.y || P.y > w.y + w.h || (q.left !== undefined && w.left > q.left)) return false; } if (q.aim) { const i = Sim.aim(S, IDLE); if (i < 0 || S.devs[i].id !== q.aim) return false; } return true;
+  }
+  const others = (st, p) => { let n = 0; for (const k in p.n) if (k !== st.key && (k !== 'tap' || st.key === 'dash')) n += p.n[k]; return n; };
+  /* only presses made after this moment count */
+  function rebase(g, p, now) { const st = g.steps[g.i]; g.t0 = g.heldT = now; g.fill = 0; g.base = Object.assign({}, p.n); g.seen = st ? others(st, p) : 0; }
+  function stop(g, p, now, keep) { g.on = true; g.run = false; g.keep = keep; g.stops++; rebase(g, p, now); return null; }
+  /* what the Sim gets in this tick, or null: the world stands. p = {up, down, left, right: held now, n: {.. presses so far}}, now = s of real time (for the guard and the kept key only) */
+  function next(g, S, p, now) {
+    const st = g.steps[g.i]; if (!st || S.out) return IDLE;
+    if (g.run) { if (cond(S, st.until)) { g.run = false; g.i++; return next(g, S, p, now); } return p[st.key] ? KEY[st.key] : stop(g, p, now, true); }
+    if (!g.on) return cond(S, st.at) ? stop(g, p, now, false) : IDLE;
+    const o = others(st, p); if (o > g.seen) { g.seen = o; g.wrongT = now; } if (st.key === 'dash' || !p[st.key]) g.heldT = now; g.fill = Math.min(1, (now - g.heldT) / CONFIG.GUIDE_HOLD); /* 0..1, how much of the kept key is accepted: drawn on the key */
+    if (g.fill < 1 - 1e-9 && (p.n[st.key] <= g.base[st.key] || now < g.t0 + CONFIG.GUIDE_LOCK)) return null;   /* a press inside the guard is not lost: it acts when the guard ends */
+    if (st.key === 'dash') { g.on = false; g.i++; return KEY.dash; } if (!p[st.key]) { g.keep = true; g.base[st.key] = p.n[st.key]; return null; } g.on = false; g.run = true; return cond(S, st.until) ? next(g, S, p, now) : KEY[st.key];
+  }
+  return { IDS: IDS, DIRS: DIRS, KEY: KEY, DASH: DASH, IDLE: IDLE, wants: wants, left: left, create: create, cond: cond, next: next, rebase: rebase };
+})();
+
 /* ---- dev/25_meta.js ---- */
 /* A run, the folds, the shop and the ONE settlement. Pure: works on plain save and run objects. Everything a cleared room gives is banked in the tick the door is passed, so it does not matter how the run is left. */
 const Meta = (() => {
   const C = CONFIG, UPMAX = k => C.UP[k].cost.length, price = (sv, k) => (sv.up[k] >= UPMAX(k) ? -1 : C.UP[k].cost[sv.up[k]]), val = (sv, k) => (sv.up[k] > 0 ? C.UP[k].v[sv.up[k] - 1] : 0);
   const lifeMax = sv => C.LIVES + val(sv, 'spare');
   function fresh() {
-    return { v: 1, lang: 'ko', vol: { sfx: .8, mute: false }, acc: { shake: 1, flash: 1, ghost: true }, tut: false, open: 1, best: 0, posted: 0, bestDist: 0, rbest: [0, 0, 0], stamps: [], seals: 0, up: { spare: 0, quill: 0, fuse: 0, prefold: 0, net: 0 }, seen: [], met: [], runs: 0, ended: false, pend: [], stats: { rooms: 0, links: 0, falls: 0, sneaks: 0, maxCombo: 0 } };
+    return { v: 1, lang: 'ko', vol: { sfx: .8, mute: false }, acc: { shake: 1, flash: 1, ghost: true }, tut: false, free: false, show: [], open: 1, best: 0, posted: 0, bestDist: 0, rbest: [0, 0, 0], stamps: [], seals: 0, up: { spare: 0, quill: 0, fuse: 0, prefold: 0, net: 0 }, seen: [], met: [], runs: 0, ended: false, pend: [], stats: { rooms: 0, links: 0, falls: 0, sneaks: 0, maxCombo: 0 } };
   }
   const int = (v, lo, hi, d) => (isNum(v) ? clamp(Math.floor(v), lo, hi) : d), pick = (v, L, d) => (L.indexOf(v) >= 0 ? v : d), uniq = (a, L) => (Array.isArray(a) ? L.filter(x => a.indexOf(x) >= 0) : []);
   /* whatever was stored -> a correct save. null = not one of ours (kept as it is, read only) */
   function normalize(o) {
     if (o === null || o === undefined) return fresh(); if (typeof o !== 'object' || Array.isArray(o) || o.v !== 1) return null;
     const f = fresh(), g = (a, k) => (a && typeof a === 'object' ? a[k] : undefined), BIG = 9999999; f.lang = pick(o.lang, LANGS, 'ko'); f.vol.sfx = isNum(g(o.vol, 'sfx')) ? clamp(o.vol.sfx, 0, 1) : .8; f.vol.mute = g(o.vol, 'mute') === true;
-    f.acc.shake = pick(g(o.acc, 'shake'), [0, .5, 1], 1); f.acc.flash = pick(g(o.acc, 'flash'), [0, .5, 1], 1); f.acc.ghost = g(o.acc, 'ghost') !== false; f.tut = o.tut === true; f.open = int(o.open, 1, 3, 1); f.best = int(o.best, 0, BIG, 0); /* the best score the ranking knows. Saves from before this field: taken as posted */ f.posted = int(o.posted, 0, f.best, f.best); f.bestDist = int(o.bestDist, 0, BIG, 0); f.rbest = [0, 1, 2].map(i => int(g(o.rbest, i), 0, BIG, 0));
+    f.acc.shake = pick(g(o.acc, 'shake'), [0, .5, 1], 1); f.acc.flash = pick(g(o.acc, 'flash'), [0, .5, 1], 1); f.acc.ghost = g(o.acc, 'ghost') !== false; f.tut = o.tut === true; /* lessons: free = skipped for good, show = asked to see again. Older saves have neither: a room without its stamp is taught */ f.free = o.free === true; f.show = uniq(o.show, Guide.IDS); f.open = int(o.open, 1, 3, 1); f.best = int(o.best, 0, BIG, 0); /* the best score the ranking knows. Saves from before this field: taken as posted */ f.posted = int(o.posted, 0, f.best, f.best); f.bestDist = int(o.bestDist, 0, BIG, 0); f.rbest = [0, 1, 2].map(i => int(g(o.rbest, i), 0, BIG, 0));
     f.stamps = uniq(o.stamps, Rooms.IDS); f.seals = int(o.seals, 0, BIG, 0); UPS.forEach(k => { f.up[k] = int(g(o.up, k), 0, UPMAX(k), 0); }); f.seen = uniq(o.seen, FOLDS); f.met = Array.isArray(o.met) ? o.met.filter(x => typeof x === 'string' && x.length < 16).slice(0, 24) : []; f.runs = int(o.runs, 0, BIG, 0); f.ended = o.ended === true; f.pend = Array.isArray(o.pend) ? ['open2', 'open3', 'ending'].filter(x => o.pend.indexOf(x) >= 0) : [];
     Object.keys(f.stats).forEach(k => { f.stats[k] = int(g(o.stats, k), 0, BIG, 0); }); if (f.stamps.length === Rooms.IDS.length && !f.ended && f.pend.indexOf('ending') < 0) f.pend.push('ending'); return f;
   }
+  /* a room taught step by step: the plain rules of lap 1 and the plain layout, with the folds in hand */
+  const taught = (sv, run) => cur(run).v === 'A' && Guide.wants(sv, cur(run).id);
   const effective = (sv, run) => ({ folds: run.folds, up: { quill: sv.up.quill, fuse: sv.up.fuse }, loop: run.loop, net: run.net, combo: run.combo });
   /* rooms of one region: the last room stays last, the others are shuffled. The very first run keeps the teaching order */
   function region(run, sv) {
     const g = run.region, a = []; for (let i = 1; i <= 5; i++) a.push((g + 1) + '-' + i); const last = a.pop(); if (!run.tut) shuffle(a, run.r); a.push(last);
-    run.queue = a.map(id => { let v = 'A'; if (sv.stamps.indexOf(id) >= 0 && !run.tut) { const q = run.r(); v = run.loop > 1 ? (q < .6 ? 'C' : q < .9 ? 'B' : 'A') : (q < .25 ? 'A' : q < .65 ? 'B' : 'C'); } return { id: id, v: v }; });
+    run.queue = a.map(id => { let v = 'A'; if (sv.stamps.indexOf(id) >= 0 && !run.tut && sv.show.indexOf(id) < 0) { const q = run.r(); v = run.loop > 1 ? (q < .6 ? 'C' : q < .9 ? 'B' : 'A') : (q < .25 ? 'A' : q < .65 ? 'B' : 'C'); } return { id: id, v: v }; });
   }
   function newRun(sv, start, seed) {
     start = clamp(start | 0, 0, sv.open - 1); const run = { seed: seed >>> 0, r: rng(seed), start: start, region: start, loop: 1, queue: [], folds: [], rooms: 0, points: 0, links: 0, seals: 0, combo: 0, maxCombo: 0, sneaks: 0, falls: 0, fails: 0, lives: lifeMax(sv), lifeMax: lifeMax(sv), net: val(sv, 'net'), tut: !sv.tut && start === 0, picks: 0, swap: 0, sincePick: 0, stamps: [], partD: 0, partP: 0, bestWas: sv.best, distWas: sv.bestDist, done: false, posted: false, assist: 0 };
@@ -2013,7 +2082,7 @@ const Meta = (() => {
   function bank(sv, run, S) {
     const q = cur(run), out = { id: q.id, seals: 0, stamp: false, region: -1, opened: 0, life: false, pick: false, ending: false }; if (run.done) return out;
     run.partD = 0; run.partP = 0; run.rooms++; run.points += S.score; run.links += S.nl; run.sneaks += S.sneaks; run.combo = S.P.combo; run.maxCombo = Math.max(run.maxCombo, S.P.combo); run.net = S.net; run.fails = 0; run.assist = 0;
-    out.stamp = sv.stamps.indexOf(q.id) < 0; if (out.stamp) { sv.stamps.push(q.id); run.stamps.push(q.id); } out.seals = C.SEAL_ROOM + S.nl + (out.stamp ? C.SEAL_STAMP : 0); run.seals += out.seals; sv.seals += out.seals;
+    sv.show = sv.show.filter(x => x !== q.id); out.stamp = sv.stamps.indexOf(q.id) < 0; if (out.stamp) { sv.stamps.push(q.id); run.stamps.push(q.id); } out.seals = C.SEAL_ROOM + S.nl + (out.stamp ? C.SEAL_STAMP : 0); run.seals += out.seals; sv.seals += out.seals;
     sv.stats.rooms++; sv.stats.links += S.nl; sv.stats.sneaks += S.sneaks; sv.stats.maxCombo = Math.max(sv.stats.maxCombo, S.P.combo, run.maxCombo); if (run.tut && q.id === '1-3') sv.tut = true;
     run.queue.shift(); run.sincePick++;
     if (!run.queue.length) {
@@ -2031,7 +2100,7 @@ const Meta = (() => {
   /* end of a run, by falling or by leaving. Safe to call twice */
   function finish(sv, run, S) { if (run.done) return false; run.done = true; if (S) { run.partD = S.out === 'exit' ? 0 : Math.floor(clamp(S.maxX, 0, C.ROOM_W - 1) / C.UNIT); run.partP = S.out === 'exit' ? 0 : S.score; } sv.runs++; records(sv, run); return true; }
   function buy(sv, k) { const p = UPS.indexOf(k) >= 0 ? price(sv, k) : -1; if (p < 0 || sv.seals < p) return false; sv.seals -= p; sv.up[k]++; return true; }
-  return { fresh: fresh, normalize: normalize, newRun: newRun, room: room, cur: cur, offer: offer, mates: mates, take: take, swap: swap, bank: bank, fall: fall, finish: finish, buy: buy, price: price, val: val, upMax: UPMAX, dist: dist, score: score, effective: effective, freeFall: freeFall, lifeMax: lifeMax };
+  return { taught: taught, fresh: fresh, normalize: normalize, newRun: newRun, room: room, cur: cur, offer: offer, mates: mates, take: take, swap: swap, bank: bank, fall: fall, finish: finish, buy: buy, price: price, val: val, upMax: UPMAX, dist: dist, score: score, effective: effective, freeFall: freeFall, lifeMax: lifeMax };
 })();
 
 /* ---- dev/30_store.js ---- */
@@ -2159,32 +2228,37 @@ const Sound = (function () {
 /* Input: keys and touch -> {ix, iy, dash} for one tick. DOM events live only here.
    Directions are held (the last key of an axis wins). A dash press is latched, so a tap shorter than a frame still counts once. */
 const Input = (function () {
-  const order = [], cur = { x: 0, y: 0 }, stick = { id: null, ox: 0, oy: 0, dx: 0, dy: 0, on: false, ix: 0, iy: 0 }, out = { ix: 0, iy: 0, dash: false }, look = { ix: 0, iy: 0, dash: false }; let dashN = 0, down = null, cv = null, dashId = null, dashAt = -9;
-  const api = { hover: null, pressId: null, mode: 'key', touch: false, keyUsed: false, focus: -1, lockUntil: 0, stick: stick, presses: 0 }, DEAD = 14;
+  const order = [], cur = { x: 0, y: 0 }, stick = { id: null, ox: 0, oy: 0, dx: 0, dy: 0, on: false, kept: false, ix: 0, iy: 0 }, out = { ix: 0, iy: 0, dash: false }, look = { ix: 0, iy: 0, dash: false }; let dashN = 0, down = null, cv = null, dashId = null, dashAt = -9;
+  const api = { hover: null, pressId: null, mode: 'key', touch: false, keyUsed: false, focus: -1, lockUntil: 0, stick: stick, presses: 0, n: { up: 0, down: 0, left: 0, right: 0, dash: 0, tap: 0 } }, DEAD = 14;
   const DIR = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down' }, VEC = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }, DASH = { Space: 1, ShiftLeft: 1, ShiftRight: 1, KeyJ: 1 };
   const playing = () => Game.state === 'play' && !(Game.trans && Game.trans.out), locked = () => Game.state === 'boot' || !!(Game.trans && Game.trans.out) || Game.rt < api.lockUntil;
   api.lock = s => { api.lockUntil = Math.max(api.lockUntil, Game.rt + s); }; api.unlatch = () => { dashN = 0; };
   /* let go of everything (pause, blur, leaving a screen) */
-  api.void = all => { dashN = 0; if (all) order.length = 0; stick.id = null; stick.on = false; stick.dx = stick.dy = stick.ix = stick.iy = 0; dashId = null; down = null; api.pressId = null; };
+  api.void = all => { dashN = 0; stick.kept = false; if (all) order.length = 0; stick.id = null; stick.on = false; stick.dx = stick.dy = stick.ix = stick.iy = 0; dashId = null; down = null; api.pressId = null; };
   function dirs(o) { let x = 0, y = 0; for (let i = order.length - 1; i >= 0; i--) { const v = VEC[DIR[order[i]]]; if (!x && v[0]) x = v[0]; if (!y && v[1]) y = v[1]; } o.ix = x || stick.ix; o.iy = y || stick.iy; return o; }
   api.held = () => { look.dash = false; return dirs(look); };
   /* is anything pressed now (a direction, or a dash not used yet)? */
   api.any = () => { dirs(look); return look.ix !== 0 || look.iy !== 0 || dashN > 0; };
   api.take = () => { dirs(out); out.dash = dashN > 0; dashN = 0; return out; };
+  /* for the lessons: which directions are held now, and how often each was pressed anew (a key that repeats, or was already down, does not count) */
+  const pad = { up: false, down: false, left: false, right: false, n: api.n };
+  api.pad = () => { dirs(look); pad.up = look.iy < 0; pad.down = look.iy > 0; pad.left = look.ix < 0; pad.right = look.ix > 0; return pad; };
+  /* the finger on the stick starts again from where it is: the next push counts without lifting it. Until then the direction it held stays held */
+  api.anchor = () => { if (stick.id === null) return; stick.ox = stick.px; stick.oy = stick.py; stick.dx = stick.dy = 0; stick.on = false; stick.kept = true; };
   api.dashing = () => dashId !== null || Game.rt - dashAt < .12;
   const hit = (x, y) => { for (let i = UI.hits.length - 1; i >= 0; i--) { const b = UI.hits[i]; if (x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h) return b; } return null; };
   function pos(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * (UI.RW / (r.width || 1)), y: (e.clientY - r.top) * (UI.RH / (r.height || 1)) }; }
   function setMode(m) { if (api.mode === m) return; api.mode = m; const t = m === 'touch'; if (t !== api.touch && m !== 'mouse') { api.touch = t; Game.resize(); } }
-  function press() { dashN++; dashAt = Game.rt; api.presses++; }
-  function moveStick(p) { stick.dx = p.x - stick.ox; stick.dy = p.y - stick.oy; const l = Math.hypot(stick.dx, stick.dy); stick.on = l > DEAD; if (!stick.on) { stick.ix = stick.iy = 0; return; } stick.ix = Math.abs(stick.dx) > l * .383 ? sgn(stick.dx) : 0; stick.iy = Math.abs(stick.dy) > l * .383 ? sgn(stick.dy) : 0; const R = 70; if (l > R) { stick.ox = p.x - stick.dx / l * R; stick.oy = p.y - stick.dy / l * R; } /* the centre follows a long drag, so turning back is always near */ }
+  function press() { dashN++; api.n.dash++; dashAt = Game.rt; api.presses++; }
+  function moveStick(p) { const x0 = stick.kept ? 0 : stick.ix, y0 = stick.kept ? 0 : stick.iy; stick.px = p.x; stick.py = p.y; stick.dx = p.x - stick.ox; stick.dy = p.y - stick.oy; const l = Math.hypot(stick.dx, stick.dy); stick.on = l > DEAD; if (!stick.on) { if (!stick.kept) stick.ix = stick.iy = 0; return; } stick.kept = false; stick.ix = Math.abs(stick.dx) > l * .383 ? sgn(stick.dx) : 0; stick.iy = Math.abs(stick.dy) > l * .383 ? sgn(stick.dy) : 0; const R = 70; if (l > R) { stick.ox = p.x - stick.dx / l * R; stick.oy = p.y - stick.dy / l * R; } /* the centre follows a long drag, so turning back is always near */ if (stick.ix && stick.ix !== x0) api.n[stick.ix > 0 ? 'right' : 'left']++; if (stick.iy && stick.iy !== y0) api.n[stick.iy > 0 ? 'down' : 'up']++; }
   function onDown(e) {
     if (Game.state === 'boot') return; const tc = e.pointerType !== 'mouse'; if (!tc && e.button !== 0) return; if (e.cancelable) e.preventDefault(); setMode(tc ? 'touch' : 'mouse'); api.keyUsed = false; Game.gesture(tc); const p = pos(e); cur.x = p.x; cur.y = p.y; if (locked()) return; const b = hit(p.x, p.y);
     if (b) { if (down) return; if (b.off) { Game.sfx('uiDenied'); return; } down = { id: e.pointerId, b: b.id }; api.pressId = b.id; return; }
     if (!playing() || !tc) return;
-    if (p.x < UI.RW * .55) { if (stick.id === null) { stick.id = e.pointerId; stick.ox = p.x; stick.oy = p.y; stick.dx = stick.dy = stick.ix = stick.iy = 0; stick.on = false; } } else { dashId = e.pointerId; press(); }
+    if (p.x < UI.RW * .55) { if (stick.id === null) { api.n.tap++; stick.kept = false; stick.id = e.pointerId; stick.ox = stick.px = p.x; stick.oy = stick.py = p.y; stick.dx = stick.dy = stick.ix = stick.iy = 0; stick.on = false; } } else { dashId = e.pointerId; press(); }
   }
   function onUp(e) {
-    if (e.type === 'pointerup') wake(); if (stick.id === e.pointerId) { stick.id = null; stick.on = false; stick.dx = stick.dy = stick.ix = stick.iy = 0; } if (dashId === e.pointerId) dashId = null;
+    if (e.type === 'pointerup') wake(); if (stick.id === e.pointerId) { stick.id = null; stick.kept = false; stick.on = false; stick.dx = stick.dy = stick.ix = stick.iy = 0; } if (dashId === e.pointerId) dashId = null;
     if (down && down.id === e.pointerId) { const b = down.b; down = null; api.pressId = null; if (e.type === 'pointerup' && !locked()) { const p = pos(e), h = hit(p.x, p.y); if (h && h.id === b && !h.off) UI.act(h); } }
   }
   /* a touch may start sound only when the finger lifts; old iOS gives touchend, some helpers only click */
@@ -2207,7 +2281,7 @@ const Input = (function () {
   function onKey(e) {
     if (Game.state === 'boot') return; const k = e.code, dn = e.type === 'keydown', i = order.indexOf(k); if (!dn) { if (i >= 0) order.splice(i, 1); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return; if (DIR[k] || DASH[k] || k === 'Tab' || k === 'Enter') { if (e.cancelable) e.preventDefault(); } Game.gesture(false); if (k === 'KeyM') { if (!e.repeat) Game.mute(); return; }   /* mute works even while a screen is locked */
-    if (DIR[k] && i < 0) order.push(k); if (playing()) { if (DIR[k]) { setMode('key'); return; } if (DASH[k] && !e.repeat) { setMode('key'); press(); return; } }
+    if (DIR[k] && i < 0) order.push(k); if (playing()) { if (DIR[k]) { setMode('key'); if (!e.repeat && i < 0) api.n[DIR[k]]++; return; } if (DASH[k] && !e.repeat) { setMode('key'); press(); return; } }
     if (e.repeat && k !== 'Tab' && !DIR[k]) return; if (locked()) return; if (k === 'Escape' || k === 'KeyP') { if (k === 'Escape' || playing() || Game.state === 'pause') Game.back(); return; }
     if (playing()) return; if (Game.state === 'pause' && DIR[k]) { if (!e.repeat) { setMode('key'); Game.back(); } return; }
     if (/^Digit[1-5]$/.test(k) && Game.state === 'pick') { setMode('key'); Game.pickCard(+k[5] - 1); toTake(); return; }
@@ -2370,13 +2444,13 @@ const View = (function () {
     if (mem.bumpT > 0) mem.bumpT -= o.dt; if (mem.knockT > 0) mem.knockT -= o.dt; ['popD', 'popL', 'popC'].forEach(k => { mem[k] = Math.max(0, mem[k] - o.rt / FX.time.pop); });
     const st = ph === 'enter' ? ['enter', o.p] : ph === 'clear' ? ['exit', o.p] : ph === 'fall' ? ['fall', o.p] : mem.knockT > 0 ? ['knock', 1 - mem.knockT / .35] : mem.bumpT > 0 ? ['bump', 1 - mem.bumpT / .25] : dash ? ['dash', clamp(1 - Q.dashT / C.DASH_T, 0, 1)] : held ? ['float', 1] : Q.pit < -.35 && air > 0 ? ['float', clamp(-Q.pit, 0, 1)] : Q.pit > .35 ? ['dive', clamp(Q.pit, 0, 1)] : ['fly', 0]; pv.state = st[0]; pv.p = clamp(st[1], 0, 1);
     pv.hidden = Q.hidden; pv.seen = seen; pv.inv = ph === 'enter'; pv.wx = Q.wx; pv.wy = Q.wy; pv.ch = Q.ch; pv.chMax = M.chMax; pv.rg = Q.ch < M.chMax ? clamp(Q.rg / Sim.regenT(S), 0, 1) : 0; pv.combo = Q.combo; pv.scale = Math.max(C.PLANE_ART, 24 / (40 * L.k)); pv.folds = o.folds || []; pv.t = t;
-    env.danger = clamp((Q.y - C.DANGER_Y) / (C.FALL_Y - C.DANGER_Y), 0, 1); env.ghost.n = ph === 'fly' && o.ghost && o.inp && !dash ? Sim.preview(S, o.inp, env.ghost.pts, Math.round(C.PREVIEW_T / C.DT)) : 0;
+    env.danger = clamp((Q.y - C.DANGER_Y) / (C.FALL_Y - C.DANGER_Y), 0, 1); gm.still = !!o.still; env.ghost.n = ph === 'fly' && (o.ghost || o.still) && o.inp && !dash ? Sim.preview(S, o.inp, env.ghost.pts, Math.round(C.PREVIEW_T / C.DT)) : 0;
     for (let i = api.floats.length - 1; i >= 0; i--) { api.floats[i].t += o.dt; if (api.floats[i].t > .9) api.floats.splice(i, 1); }
   };
   api.bg = () => { const ww = { x: 0, y: 0 }; if (S0) for (const w of S0.winds) if (w.kind === 'stream' && w.g > 0) ww.x += (w.dir ? -1 : 1) * w.g; safe('bg', () => Art.drawBackground(ctx, { W: L.W, H: L.H, rx: L.ox, ry: L.oy, rw: L.rw, rh: L.rh, region: env.region, loop: env.loop, t: env.t, q: env.q, wind: clamp(.25 + ww.x * .6, -1, 1) })); safe('fxback', () => Vfx.draw(ctx, 'back', env)); };
   /* L0 .. L9 */
   api.world = S => {
-    api.bg(); if (!S) return; let sx = 0, sy = 0, rot = 0; for (let i = shakes.length - 1; i >= 0; i--) { const q = shakes[i]; q.t += env.dt || (api.stop > 0 ? env.rt : 0); if (q.t >= q.d) { shakes.splice(i, 1); continue; } const r = Vfx.shakeOffset(q.a * acc().shake * clamp(L.k, .6, 1.6), q.t / q.d, q.s) || {}; sx += r.x || 0; sy += r.y || 0; rot += r.rot || 0; }
+    api.bg(); if (!S) return; let sx = 0, sy = 0, rot = 0; for (let i = shakes.length - 1; i >= 0; i--) { const q = shakes[i]; q.t += env.dt || (api.stop > 0 || gm.still ? env.rt : 0); if (q.t >= q.d) { shakes.splice(i, 1); continue; } const r = Vfx.shakeOffset(q.a * acc().shake * clamp(L.k, .6, 1.6), q.t / q.d, q.s) || {}; sx += r.x || 0; sy += r.y || 0; rot += r.rot || 0; }
     ctx.save(); ctx.beginPath(); ctx.rect(L.ox, L.oy, L.rw, L.rh); ctx.clip(); ctx.translate(L.ox + L.rw / 2 + sx, L.oy + L.rh / 2 + sy); if (rot) ctx.rotate(rot); ctx.scale(L.k, L.k); ctx.translate(-C.ROOM_W / 2, -C.ROOM_H / 2);
     if (!wide) safe('room', () => Art.drawRoom(ctx, room, { t: env.t, q: env.q })); safe('wind', () => Vfx.wind(ctx, env)); for (let i = 0; i < env.nd; i++) safe('dev', () => Art.drawDevice(ctx, devs[i])); for (let i = 0; i < env.nr; i++) safe('ring', () => Art.drawRing(ctx, rings[i])); for (let i = 0; i < env.nv; i++) safe('watcher', () => Art.drawWatcher(ctx, watchers[i]));
     safe('under', () => Vfx.draw(ctx, 'under', env)); if (pv.state !== 'fall' || pv.y < C.ROOM_H + 40) safe('plane', () => Art.drawPlane(ctx, pv, { alpha: 1 })); for (let i = 0; i < env.nc; i++) safe('cover', () => Art.drawCover(ctx, covers[i], { alpha: 1 })); safe('windin', windInSmoke); safe('over', () => Vfx.draw(ctx, 'over', env));
@@ -2395,7 +2469,7 @@ const View = (function () {
   api.pop = n => { mem['pop' + n] = 1; };
   /* in a large window HUD and band are the small layout, zoomed */
   function zoomed(f) { const F = L; if (F.us === 1) { f(); return; } L = F.base; UI.zoom(F.us); try { f(); } finally { L = F; UI.zoom(1); } }
-  api.hud = (S, run) => { const u = L.us, h = env.hud; if (u !== 1) for (const k in h) { h[k].x /= u; h[k].y /= u; } zoomed(() => hud(S, run)); if (u !== 1) for (const k in h) { h[k].x *= u; h[k].y *= u; } }; api.band = (S, run) => zoomed(() => band(S, run));
+  api.hud = (S, run) => { const u = L.us, h = env.hud; if (u !== 1) for (const k in h) { h[k].x /= u; h[k].y /= u; } zoomed(() => hud(S, run)); if (u !== 1) for (const k in h) { h[k].x *= u; h[k].y *= u; } }; api.band = (S, run) => zoomed(() => band(S, run, Msg.cur));
   function hud(S, run) {
     const W = L.W, H = L.hudH, z = L.z, y = H / 2; UI.panel('hud', 0, 0, W, H); const right = L.mute.x - 8, d = run.rooms * C.ROOM_PT + (run.done ? run.partD : S.out === 'exit' ? 0 : Math.floor(S.maxX / C.UNIT)), P2 = S.P; let x = 10; const name = curName(S, run);
     x += UI.text(String(d), x, y, z, P.ink, { mono: true }).w + 6; if (right > 470) x += UI.text(T('unit'), x, y + z * .12, 14, UI.SOFT, {}).w + 14; else x += 4;
@@ -2408,9 +2482,9 @@ const View = (function () {
   }
   const curName = (S, run) => S.def.id + '  ' + T('r.' + S.def.id); api.curName = curName;
   /* message band: teaching, hints, question of the room */
-  function band(S, run) {
-    let b = L.band; const m = Msg.cur; if (!m) { if (L.port && !Game.canSkip()) UI.para(curName(S, run), b, 16, P.ink, { align: 'center' }); return; }
-    const e = Ease.outCubic(m === Msg.cur ? Msg.p : 1), X = L.ox + pv.x * L.k, Y = L.oy + pv.y * L.k, low = L.over && Y > b.y - 26 && X > b.x - 20 && X < b.x + b.w + 20; let al = e; if (low) al *= .3; const s = Msg.text(m); if (L.slim) { const q = UI.fit(s, b.w - 52 - (m.keys ? m.keys.length * 34 : m.icon ? 32 : 0), b.h - 14, 16); if (q.h > b.h - 13) { const w2 = Math.min(b.w, L.rw - 16), q2 = UI.fit(s, w2 - 90, 60, 14), h2 = Math.max(b.h, q2.h + 18); b = { x: (L.W - w2) / 2, y: b.y + b.h - h2, w: w2, h: h2 }; } } const I0 = Gui.inset('band', b.x, b.y, b.w, b.h), n = m.keys ? m.keys.length : m.icon ? 1 : 0, ks = Math.min(30, I0.h), room = I0.w - n * (ks * 1.5 + 6), f = UI.fit(s, room - 6, I0.h, 17), w = Math.min(b.w, Math.max.apply(null, f.ls.map(l => UI.width(l, f.z))) + (I0.w - room) + (b.w - I0.w) + 14), x = b.x + (b.w - w) / 2;
+  function band(S, run, m) {
+    let b = L.band; if (!m) { if (L.port && !Game.canSkip()) UI.para(curName(S, run), b, 16, P.ink, { align: 'center' }); return; }
+    const e = m.guide ? 1 : Ease.outCubic(Msg.p), X = L.ox + pv.x * L.k, Y = L.oy + pv.y * L.k, low = !m.guide && L.over && Y > b.y - 26 && X > b.x - 20 && X < b.x + b.w + 20; let al = e; if (low) al *= .3; const s = m.guide || Msg.text(m); if (L.slim) { const q = UI.fit(s, b.w - 52 - (m.keys ? m.keys.length * 34 : m.icon ? 32 : 0), b.h - 14, 16); if (q.h > b.h - 13) { const w2 = Math.min(b.w, L.rw - 16), q2 = UI.fit(s, w2 - 90, 60, 14), h2 = Math.max(b.h, q2.h + 18); b = { x: (L.W - w2) / 2, y: b.y + b.h - h2, w: w2, h: h2 }; } } const I0 = Gui.inset('band', b.x, b.y, b.w, b.h), n = m.keys ? m.keys.length : m.icon ? 1 : 0, ks = Math.min(30, I0.h), room = I0.w - n * (ks * 1.5 + 6), f = UI.fit(s, room - 6, I0.h, 17), w = Math.min(b.w, Math.max.apply(null, f.ls.map(l => UI.width(l, f.z))) + (I0.w - room) + (b.w - I0.w) + 14), x = b.x + (b.w - w) / 2;
     ctx.save(); if (low) ctx.globalAlpha = .3; const I = UI.panel('band', x, b.y, w, b.h, { alpha: al, p: e }); let tx = I.x; if (al > .28) { if (m.keys) for (const k of m.keys) { const q = safe('key', () => UI.key(k, tx + ks * (k === 'dash' && !L.touch ? 1.05 : .6), I.y + I.h / 2, ks * .92, L.touch)); tx = Math.max(tx + ks, q ? q.x + q.w + 6 : 0); } else if (m.icon) { UI.icon(m.icon, tx + 12, I.y + I.h / 2, 22, m.col || P.ink, al); tx += 30; } UI.para(s, { x: tx, y: I.y, w: I.x + I.w - tx, h: I.h }, f.z, m.col || P.ink, { align: n ? 'left' : 'center', alpha: al }); } ctx.restore();
   }
   /* touch controls, or the key pictures when a tall window has empty space */
@@ -2418,6 +2492,51 @@ const View = (function () {
     const d = L.deck, sk = Input.stick; if (L.port && Game.canSkip()) { const w = Math.min(200, L.W * .5); UI.button('skip', (L.W - w) / 2, d.y + 4, w, 44, { label: T(Game.skipAsk > 0 ? 'tut.skip2' : 'tut.skip'), size: 15, act: Game.skip }); }
     if (L.touch) { const on = sk.id !== null; safe('stick', () => Gui.stick(ctx, { x: on ? sk.ox : L.stick.x, y: on ? sk.oy : L.stick.y, dx: sk.dx, dy: sk.dy, r: L.stick.r, on: on, t: UI.t })); const b = L.dash; UI.button('deck', b.x, b.y, b.w, b.h, { kind: 'deck', dead: true, press: Input.dashing(), off: S.P.ch <= 0, icon: 'dash', act: null }); return; }
     if (L.port && d.h > 150) { const z = Math.min(44, d.h * .16), y = d.y + d.h * .56, x = L.W * .3, x2 = L.W * .72; UI.key('up', x, y - z * .6, z); UI.key('left', x - z * 1.1, y + z * .5, z); UI.key('down', x, y + z * .5, z); UI.key('right', x + z * 1.1, y + z * .5, z); UI.key('dash', x2, y, z); UI.text(T('hud.dash'), x2, y + z * 1.1, 16, P.ink, { align: 'center' }); }
+  };
+  /* ---- the lessons that stop: the world dimmed but for the plane and the thing it is about, a big picture of the key, one sentence ---- */
+  const gm = { still: false, a: 0, key: '', cv: null, spot: null, sk: '' }; api.lesson = null;
+  /* what a step is about, as boxes in room units. c = how much it hurts to lie on it */
+  function about(S, st) {
+    const out = [], clip = (x, y, w, h, c) => { const x1 = Math.min(C.ROOM_W, x + w), y1 = Math.min(C.ROOM_H, y + h); x = Math.max(0, x); y = Math.max(0, y); out.push({ x: x, y: y, w: x1 - x, h: y1 - y, c: c }); };
+    for (const n of st.see) { const w = S.def.winds.find(q => q.id === n), d = S.def.devs.find(q => q.id === n), v = S.watch[0], c = S.covers[0]; if (w) clip(w.x, w.y, w.w, w.h, w.kind === 'curtain' ? 2 : .8); else if (d) clip(d.x - 46, d.y - 46, 92, 92, 4); else if (n === 'door') clip(C.ROOM_W - 84, S.def.door.y0 - 12, 90, S.def.door.y1 - S.def.door.y0 + 24, 3); else if (n === 'hawk' && v) clip(v.x - 44, v.y - 34, 88, 88, 3); else if (n === 'cover' && c) clip(c.x, c.y, c.w, c.h, 1); }
+    return out;
+  }
+  /* a small dark picture with soft holes, stretched over the window */
+  function mask(S, st) {
+    const q = 6, w = Math.ceil(L.W / q), h = Math.ceil(L.H / q), cv = gm.cv || (gm.cv = document.createElement('canvas')); cv.width = w; cv.height = h; const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = P.ink; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'destination-out'; const k = L.k / q, X = x => (L.ox + x * L.k) / q, Y = y => (L.oy + y * L.k) / q;
+    for (const b of about(S, st)) for (let i = 4; i >= 0; i--) { const e = i * 5 * k; c.globalAlpha = i ? .3 : 1; c.fillRect(X(b.x) - e, Y(b.y) - e, b.w * k + 2 * e, b.h * k + 2 * e); }
+    c.globalAlpha = 1; const r = Math.max(62 * k, 42 / q), g = c.createRadialGradient(X(pv.x), Y(pv.y), r * .55, X(pv.x), Y(pv.y), r); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(X(pv.x) - r, Y(pv.y) - r, 2 * r, 2 * r);
+  }
+  api.dim = (S, g, still) => {
+    gm.a += ((still ? 1 : 0) - gm.a) * (1 - Math.exp(-env.rt / .06)); const st = g.steps[g.i]; if (still && st) { const key = [S.def.key, g.stops, g.i, L.W, L.H, L.ox, L.oy, Math.round(pv.x), Math.round(pv.y)].join('|'); if (key !== gm.key) { gm.key = key; mask(S, st); } } if (gm.a < .02 || !gm.cv || !gm.key) return;
+    ctx.save(); ctx.globalAlpha = .5 * gm.a; ctx.imageSmoothingEnabled = true; ctx.drawImage(gm.cv, 0, 0, L.W, L.H); ctx.restore();
+  };
+  /* a finger that pushes the stick that way, or taps */
+  function finger(key, x, y, z, down) {
+    const p = down ? .6 : UI.t % 1.5 / 1.5, v = Guide.KEY[key], s = smooth((p - .12) / .3), a = p > .86 ? 1 - (p - .86) / .14 : Math.min(1, p / .1), r = z * .56; ctx.save(); ctx.lineJoin = 'round'; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2831853); ctx.fillStyle = P.paperLit || P.paper; ctx.fill(); ctx.lineWidth = Math.max(2, z * .05); ctx.strokeStyle = P.ink; ctx.stroke();
+    if (key === 'dash') { const q = clamp((p - .25) / .4, 0, 1); if (q > 0 && q < 1) { ctx.globalAlpha = 1 - q; ctx.beginPath(); ctx.arc(x, y - r * .18, r * (.2 + .7 * q), 0, 6.2831853); ctx.strokeStyle = P.accent; ctx.lineWidth = z * .07; ctx.stroke(); } ctx.restore(); UI.icon('hand', x + r * .06, y + r * (.3 - .12 * Math.sin(clamp(p / .5, 0, 1) * Math.PI)), z * .74); return; }
+    ctx.translate(x, y); ctx.rotate(Math.atan2(v.iy, v.ix)); for (let i = 0; i < 3; i++) { const q = -r * .5 + i * r * .42; ctx.globalAlpha = .35 + .65 * clamp(s * 3 - i + .4, 0, 1); ctx.beginPath(); ctx.moveTo(q, -r * .34); ctx.lineTo(q + r * .3, 0); ctx.lineTo(q, r * .34); ctx.strokeStyle = P.accent; ctx.lineWidth = z * .09; ctx.lineCap = 'round'; ctx.stroke(); } ctx.restore(); const m = (s - .5) * r * 1.1; UI.icon('hand', x + v.ix * m + r * .1, y + v.iy * m + r * .3, z * .7, P.ink, clamp(a, 0, 1));
+  }
+  /* the key itself: shakes when another one was pressed */
+  function big(g, key, x, y, z) { const e = (Game.rt - g.wrongT) / .35, us = L.us; if (e >= 0 && e < 1) x += Math.sin(e * 25) * 7 * us * (1 - e); z *= Ease.outBack(clamp((Game.rt - g.t0) / .22, .3, 1)); if (!g.fill) { if (L.touch) finger(key, x, y, z); else UI.key(key, x, y, z, false); return; }
+    /* the right key is already down: the picture goes down with it and fills up; when it is full the plane flies */
+    const s = z * .56; if (L.touch) finger(key, x, y, z, true); else Gui.key(ctx, key, x, y, z, { press: .4, t: UI.t }); ctx.save(); ctx.beginPath(); if (L.touch) ctx.arc(x, y, s, 0, 6.2831853); else ctx.rect(x - z * .45, y - z * .34, z * .9, z * .8); ctx.clip(); ctx.globalAlpha = .6; ctx.fillStyle = P.accent; const h = z * (L.touch ? 1.12 : .8), y1 = L.touch ? y + s : y + z * .46; ctx.fillRect(x - z, y1 - h * g.fill, 2 * z, h * g.fill); ctx.restore();
+    if (L.touch) { ctx.save(); ctx.beginPath(); ctx.arc(x, y, s, -1.5708, -1.5708 + 6.2831853 * g.fill); ctx.lineWidth = z * .1; ctx.strokeStyle = P.accent; ctx.stroke(); ctx.restore(); } }
+  api.guide = (S, g, still) => {
+    const st = g.steps[g.i]; api.lesson = null; if (!st || !(still || g.run)) return; const us = L.us, touch = L.touch, X = L.ox + pv.x * L.k, Y = L.oy + pv.y * L.k, key = st.key, z = clamp(48 * L.k, 40, 62 * us), kw = key === 'dash' && !touch ? z * 2 : z * 1.12;
+    /* flying while the key is held: only a small reminder beside the plane */
+    if (!still) { const q = z * .72, side = key === 'right' || key === 'left'; const x = clamp(side ? X : X + 40 * L.k + q * .6, L.ox + q * .6, L.ox + L.rw - q * .6), y = clamp(side ? Y - 34 * L.k - q * .7 : Y, L.oy + q * .6, L.oy + L.rh - q * .6); if (touch) finger(key, x, y, q); else UI.key(key, x, y, q, false); return; }
+    const s = T(TK(g.keep ? 'g.keep' : st.txt, touch)), box = L.rw / us >= 600, pad = 14 * us, f = box ? UI.fit(s, 270 * us, 74 * us, 20 * us, 16 * us) : null, tw = box ? Math.max.apply(null, f.ls.map(l => UI.width(l, f.z))) + 4 : 0, w = box ? kw + tw + pad * 3 + 8 * us : kw, h = box ? Math.max(z, f.h) + pad * 1.7 : z * 1.12, sk = [gm.key, s, Math.round(w), Math.round(h)].join('|'), R = (b, c) => ({ x: L.ox + b.x * L.k, y: L.oy + b.y * L.k, w: b.w * L.k, h: b.h * L.k, c: c === undefined ? b.c : c }), see = about(S, st).map(b => R(b));
+    const body = { x: X - 32 * L.k, y: Y - 24 * L.k - (S.watch.length ? 26 * us : 0), w: 64 * L.k, h: 54 * L.k + 14 * us + (S.watch.length ? 26 * us : 0), c: 12 };
+    if (gm.sk !== sk) { gm.sk = sk; const av = see.concat([body]), n = env.ghost.n; for (let i = 5; i < n; i += 6) av.push(R({ x: env.ghost.pts[i * 2] - 9, y: env.ghost.pts[i * 2 + 1] - 9, w: 18, h: 18 }, .7)); for (const q of S.rings) if (!q.got) av.push(R({ x: q.x - 28, y: q.y - 28, w: 56, h: 56 }, 1.2)); for (const d of S.devs) av.push(R({ x: d.x - 38, y: d.y - 38, w: 76, h: 76 }, 1.2)); if (touch && L.ghosted) { av.push({ x: L.dash.x, y: L.dash.y, w: L.dash.w, h: L.dash.h, c: 6 }); av.push({ x: L.stick.x - L.stick.r, y: L.stick.y - L.stick.r, w: 2 * L.stick.r, h: 2 * L.stick.r, c: 6 }); }
+      const low = !box && L.over ? L.band.h + 6 : 0; gm.spot = Layout.place(w, h, { x: L.ox + 8 * us, y: L.oy + 8 * us, w: L.rw - 16 * us, h: L.rh - 16 * us - low }, av, X, Y); }
+    const b = gm.spot; let kx = b.x + b.w / 2; const ky = b.y + b.h / 2; api.lesson = { key: null, text: null, body: body, see: see, box: box };
+    if (box) {
+      /* the bubble, with its tail towards the plane */ const tx = clamp(X, b.x + 24 * us, b.x + b.w - 24 * us), ty = clamp(Y, b.y + 16 * us, b.y + b.h - 16 * us), dx = X - tx, dy = Y - ty, d = Math.hypot(dx, dy) || 1, e = Math.min(d, (Math.abs(dx) > Math.abs(dy) ? 24 : b.h / 2 - 16 * us) + 24 * us), ex = dx / d, ey = dy / d; ctx.save(); ctx.beginPath(); ctx.moveTo(tx - ey * 13 * us, ty + ex * 13 * us); ctx.lineTo(tx + ex * e, ty + ey * e); ctx.lineTo(tx + ey * 13 * us, ty - ex * 13 * us); ctx.closePath(); ctx.lineJoin = 'round'; ctx.lineWidth = 6 * us; ctx.strokeStyle = P.ink; ctx.stroke(); ctx.fillStyle = P.paper; ctx.fill(); ctx.restore();
+      const I = UI.panel('toast', b.x, b.y, b.w, b.h); kx = I.x + kw / 2 + 2 * us; const x0 = I.x + kw + pad * .8; UI.para(s, { x: x0, y: I.y, w: I.x + I.w - x0, h: I.h }, f.z, P.ink, { min: 14 }); api.lesson.text = { x: b.x, y: b.y, w: b.w, h: b.h };
+    } else { band(S, null, { guide: s }); api.lesson.text = L.band; }
+    api.lesson.key = { x: kx - kw / 2, y: ky - z * .56, w: kw, h: z * 1.12 }; big(g, key, kx, ky, z);
+    /* on a touch screen also where the finger goes */ if (touch) { const c = key === 'dash' ? { x: L.dash.x + L.dash.w / 2, y: L.dash.y + L.dash.h / 2, r: L.dash.w / 2 } : L.stick, p = UI.t % 1.1 / 1.1; ctx.save(); ctx.globalAlpha = 1 - p; ctx.beginPath(); ctx.arc(c.x, c.y, c.r + 4 + 16 * p, 0, 6.2831853); ctx.lineWidth = 5; ctx.strokeStyle = P.accent; ctx.stroke(); ctx.restore(); if (Input.stick.id === null || key === 'dash') finger(key, c.x, c.y, Math.min(72, c.r * 1.25)); }
   };
   /* tutorial pictures inside the room: the key to use, at the place to use it */
   api.prompts = (S, run) => { if (!run.tut || run.rooms > 2 || pv.state === 'enter' || S.out) return; const id = S.def.id, Q = S.P, w = S.def.winds[0], z = clamp(34 * L.k, 24, 44 * L.us), key = (n, x, y) => { const q = api.toS(x, y); safe('prompt', () => UI.key(n, q.x, q.y, z, L.touch)); }, ride = () => { if (Q.y > S.def.door.y0 + 40) key('up', w.x + w.w / 2, 340); }; if (id === '1-1') ride(); else if (id === '1-2') { if (!S.devs[0].used) key('dash', S.devs[0].x, S.devs[0].y - 62); else if (S.devs[0].on) ride(); } else if (id === '1-3') { const c = S.def.covers[0], wall = S.def.solids[0]; if (wall && Q.x > wall.x + 8) ride(); else if (!Q.hidden && Q.x < c.x + 60 && Q.y < c.y) key('down', c.x - 44, c.y - 26); } };
@@ -2489,10 +2608,11 @@ const Screens = (function () {
   /* ---- settings ---- */
   api.settings = () => {
     scrim(.5); const s = D(), v3 = v => T(v === 0 ? 'off' : v === .5 ? 'half' : 'full'), cyc = v => (v === 1 ? .5 : v === .5 ? 0 : 1), bad = trouble(), ls = LANGS, name = (k, b) => para(T(k), b, 16), val = (id, k, txt, act, o) => b => { const w = Math.min(150, b.w * .46); name(k, box(b.x, b.y, b.w - w - 8, b.h)); UI.button(id, b.x + b.w - w, b.y, w, b.h, Object.assign({ label: txt, size: 16, act: act }, o)); };
+    /* lessons on: a save that has not finished them, or all four asked for again */ const again = () => !s.tut || s.show.length > 0;
     const items = [
       b => { const gw = b.w - 88 - 24 - b.w * .3; name('set.sfx', box(b.x, b.y, b.w * .3, b.h)); const x = b.x + b.w * .3; UI.button('sfx-', x, b.y, 44, b.h, { kind: 'icon', icon: 'prev', off: s.vol.sfx <= 0, act: () => { s.vol.sfx = Math.max(0, Math.round(s.vol.sfx * 10 - 1) / 10); Game.saveSet(); } }); Gui.gauge(ctx, x + 54, b.y + b.h / 2 - 6, gw, 12, { v: s.vol.sfx, kind: 'bar', t: UI.t }); UI.button('sfx+', b.x + b.w - 44, b.y, 44, b.h, { kind: 'icon', icon: 'next', off: s.vol.sfx >= 1, act: () => { s.vol.sfx = Math.min(1, Math.round(s.vol.sfx * 10 + 1) / 10); Game.saveSet(); } }); },
       val('mute2', 'set.mute', T(s.vol.mute ? 'on' : 'off'), Game.mute, { on: s.vol.mute, quiet: true }), val('shake', 'set.shake', v3(s.acc.shake), () => { s.acc.shake = cyc(s.acc.shake); Game.saveSet(); View.shake('dashHit'); }), val('flash', 'set.flash', v3(s.acc.flash), () => { s.acc.flash = cyc(s.acc.flash); Game.saveSet(); }), val('ghost', 'set.ghost', T(s.acc.ghost ? 'on' : 'off'), () => { s.acc.ghost = !s.acc.ghost; Game.saveSet(); }, { on: s.acc.ghost }),
-      val('tut', 'set.tut', T(s.tut ? 'off' : 'on'), () => { s.tut = !s.tut; Store.commit(); }, { on: !s.tut }), val('erase', 'set.erase', T(Game.eraseAsk > 0 ? 'set.erase2' : 'set.erase'), Game.erase, { off: Game.ret === 'pause' })];
+      val('tut', 'set.tut', T(again() ? 'on' : 'off'), () => { if (!again()) { s.tut = false; s.show = Guide.IDS.slice(); } else { if (!s.show.length) s.free = true; /* a new save that wants none */ s.show = []; s.tut = true; } Store.commit(); }, { on: again() }), val('erase', 'set.erase', T(Game.eraseAsk > 0 ? 'set.erase2' : 'set.erase'), Game.erase, { off: Game.ret === 'pause' })];
     const top = Font.wrap(bad || '', 14, Math.min(UI.W, 600) - 40, {}).length * 19, H0 = UI.H - 100, W0 = Math.min(UI.W - 12, UI.H > 520 ? 600 : 900) - 30, lh = W0 < 430 ? 96 : 44, bh = bad ? top + 6 : 0, all = [b => { if (lh > 44) for (let i = 0; i < 4; i++) { const w = (b.w - 8) / 2; lang(i, box(b.x + (i % 2) * (w + 8), b.y + (i >> 1) * 50, w, 46)); } else for (let i = 0; i < 4; i++) { const w = (b.w - 24) / 4; lang(i, box(b.x + i * (w + 8), b.y, w, 44)); } }], G2 = { minW: 262, minH: 44, maxH: 54, gap: 8, top: true };
     function lang(i, c) { UI.button('lang.' + ls[i], c.x, c.y, c.w, c.h, { kind: 'tab', on: curLang === ls[i], label: LANG_NAME[ls[i]], size: 16, act: () => Game.lang(ls[i]) }); }
     const g0 = Layout.grid(items.length, box(0, 0, W0, H0 - bh - lh - 10), G2), pages = g0.pages, b = page(T('menu.settings'), pages, null, UI.H > 520 ? 600 : 900); api.page = Math.min(api.page, pages - 1); if (bad) para(bad, box(b.x, b.y, b.w, bh - 6), 14, P.bad, C3); all[0](box(b.x, b.y + bh, b.w, lh));
@@ -2541,6 +2661,7 @@ const Screens = (function () {
 })();
 /* [name, state, how the hooks set it up] */
 const SCREENS = [['boot', 'boot', ''], ['title', 'title', 'fresh'], ['title.old', 'title', 'old'], ['title.ro', 'title', 'ro'], ['codex', 'codex', 'fresh'], ['codex.old', 'codex', 'old'], ['codex.full', 'codex', 'full'], ['shop', 'shop', 'fresh'], ['shop.rich', 'shop', 'rich'], ['shop.full', 'shop', 'full'], ['rank.off', 'rank', 'rankoff'], ['rank.load', 'rank', 'rankload'], ['rank.err', 'rank', 'rankerr'], ['rank.ok', 'rank', 'rankok'], ['rank.empty', 'rank', 'rankempty'], ['settings', 'settings', 'old'], ['settings.ro', 'settings', 'ro'],
+  ['guide.1-1.1', 'play', 'g1-1:0'], ['guide.1-1.2', 'play', 'g1-1:1'], ['guide.1-2.1', 'play', 'g1-2:0'], ['guide.1-2.2', 'play', 'g1-2:1'], ['guide.1-2.3', 'play', 'g1-2:2'], ['guide.1-2.4', 'play', 'g1-2:3'], ['guide.1-3.1', 'play', 'g1-3:0'], ['guide.1-3.2', 'play', 'g1-3:1'], ['guide.1-3.3', 'play', 'g1-3:2'], ['guide.1-4.1', 'play', 'g1-4:0'], ['guide.1-4.2', 'play', 'g1-4:1'], ['guide.1-4.3', 'play', 'g1-4:2'], ['guide.1-4.4', 'play', 'g1-4:3'], ['guide.keep', 'play', 'g1-4:1k'], ['guide.held', 'play', 'g1-4:1h'], 
   ['play.1-1', 'play', '1-1'], ['play.1-2', 'play', '1-2'], ['play.1-3', 'play', '1-3'], ['play.1-3s', 'play', '1-3s'], ['play.2-5', 'play', '2-5'], ['play.3-2', 'play', '3-2'], ['play.3-5', 'play', '3-5'], ['play.deep', 'play', 'deep'], ['play.clear', 'play', 'clear'], ['play.fall', 'play', 'fall'], ['play.fail', 'play', 'savefail'], ['pick', 'pick', 'pick'], ['pick.sel', 'pick', 'picksel'], ['pick.four', 'pick', 'pick4'], ['pick.swap', 'pick', 'swap'], ['pick.out', 'pick', 'swapout'], ['pick.out2', 'pick', 'swapout2'], ['pause', 'pause', '1-2'], ['pause.deep', 'pause', 'deep'], ['pause.stuck', 'pause', 'stuck'], ['over', 'over', 'over'], ['over.quit', 'over', 'quit'], ['over.record', 'over', 'record'], ['over.wait', 'over', 'wait'], ['over.nosave', 'over', 'nosave'], ['ending', 'ending', 'ending']];
 
 /* ---- dev/70_game.js ---- */
@@ -2564,7 +2685,7 @@ const Game = (function () {
     if (to === 'title') { closeRun(); G.S = null; G.run = null; View.scene(true); nextDemo(); if (D().pend.indexOf('ending') >= 0) to = 'ending'; else news(); }
     if (to === 'over' && from !== 'shop') { const R = G.res; G.sfx('over'); if (R && R.record) { G.sfx('record', { delay: .5 }); Vfx.burst('record', W / 2, H * .3, { w: 160, h: 60 }); Vfx.burst('confetti', W / 2, H * .2, { w: W }); View.flash('record'); } }
     if (to === 'ending') { D().ended = true; D().pend = D().pend.filter(q => q !== 'ending'); Store.commit(); Msg.clear(); G.sfx('ending'); Vfx.burst('confetti', W / 2, H * .2, { w: W, n: 80 }); }
-    if (to === 'pause' && (from === 'play' || from === 'pick')) G.held = from; if (to === 'pick') { if (from === 'pause') { /* the same three cards */ } else { deal(); G.sfx('pick'); } } if (to === 'rank') Board.open(); if (to === 'play' && from === 'pause') { Input.unlatch(); G.resume = .5; }
+    if (to === 'pause' && (from === 'play' || from === 'pick')) G.held = from; if (to === 'pick') { if (from === 'pause') { /* the same three cards */ } else { deal(); G.sfx('pick'); } } if (to === 'rank') Board.open(); if (to === 'play' && from === 'pause') { Input.unlatch(); G.resume = .5; if (G.guide && G.guide.on) Guide.rebase(G.guide, Input.pad(), G.rt); }
     Game.state = to; G.stT = 0; G.skipAsk = G.quitAsk = G.eraseAsk = 0; Input.reset(); Input.lock(to === 'play' ? 0 : to === 'pick' ? .6 : C.LOCK_IN); if (to !== 'shop' && to !== 'codex') Screens.sel = ''; Screens.page = 0; UI.forget(); Sound.hold(to === 'pause' || (to === 'settings' && G.ret === 'pause')); if (to === 'settings') Store.flush();
   }
   G.set = setState;
@@ -2586,22 +2707,26 @@ const Game = (function () {
   }
   G.closeRun = closeRun;
   function enterRoom() {
-    View.scene(false); const run = G.run, sv = D(), def = Meta.room(run); G.S = Sim.create(def, Meta.effective(sv, run)); G.waitT = Meta.freeFall(run) ? C.READ_T : 0; G.phase = 'enter'; G.phT = 0; G.acc = 0; G.slowV = 1; G.cleared = null; G.still = 0; G.prog = ''; G.use = { t: 0, up: 0, down: 0, left: 0, right: 0 }; View.reset(def.seed + run.rooms * 31); View.pop('C'); if (!G.stay) G.roomT = 0; else { Vfx.burst('refold', def.entry.x + 20, def.entry.y, {}); G.sfx('refold'); }
-    Msg.drop('tut*'); Msg.drop('q'); Msg.drop('met'); Msg.drop('hint'); Msg.drop('lap'); if (Meta.freeFall(run)) tutSay(); else if (!G.stay) { if (run.loop > 1 && run.region === 0 && run.queue.length === 5) { Msg.show('lap', { txt: 'lap.' + Math.min(6, run.loop), v: { n: run.loop }, lv: 3, dur: 5, icon: 'league' }); G.sfx('region'); View.flash('record'); } const met = firstMet(def); Msg.show('q', { txt: 'q.' + def.id, dur: met ? 3 : 4 }); } if (run.fails > 0 && !Meta.freeFall(run) && G.stuck()) Msg.show('hint', { txt: 'h.' + def.id, lv: 2, dur: 9, icon: 'book' });
+    View.scene(false); const run = G.run, sv = D(), taught = !G.noGuide && Meta.taught(sv, run); if (taught) run.assist = 0; const def = Meta.room(run), eff = Meta.effective(sv, run); if (taught) eff.loop = 1; G.S = Sim.create(def, eff); /* one lesson at a time, one place for its words: a taught room has no band, no waiting time and no help levels */ G.guide = taught ? Guide.create(def) : null; G.waitT = Meta.freeFall(run) && !taught ? C.READ_T : 0; G.phase = 'enter'; G.phT = 0; G.acc = 0; G.slowV = 1; G.cleared = null; G.still = 0; G.prog = ''; G.use = { t: 0, up: 0, down: 0, left: 0, right: 0 }; View.reset(def.seed + run.rooms * 31); View.pop('C'); if (!G.stay) G.roomT = 0; else { Vfx.burst('refold', def.entry.x + 20, def.entry.y, {}); G.sfx('refold'); }
+    Msg.drop('tut*'); Msg.drop('q'); Msg.drop('met'); Msg.drop('hint'); Msg.drop('lap'); if (taught) { ['free', 'why', 'done'].forEach(k => Msg.drop(k)); markMet(def); } else if (Meta.freeFall(run)) tutSay(); else if (!G.stay) { if (run.loop > 1 && run.region === 0 && run.said !== run.loop) { run.said = run.loop; Msg.show('lap', { txt: 'lap.' + Math.min(6, run.loop), v: { n: run.loop }, lv: 3, dur: 5, icon: 'league' }); G.sfx('region'); View.flash('record'); } const met = firstMet(def); Msg.show('q', { txt: 'q.' + def.id, dur: met ? 3 : 4 }); } if (run.fails > 0 && !taught && !Meta.freeFall(run) && G.stuck()) Msg.show('hint', { txt: 'h.' + def.id, lv: 2, dur: 9, icon: 'book' });
   }
   G.enterRoom = enterRoom; G.stuck = () => !!G.run && (G.run.fails >= 2 || G.roomT > C.TIP_AFTER);
   /* one new thing per room gets one line, once per save */
-  function firstMet(def) { const sv = D(), k = def.winds.map(w => w.kind).concat(def.devs.map(d => d.kind), def.watchers.map(w => w.kind), def.covers.map(c => c.kind)); for (const n of ['curtain', 'vane', 'mill', 'bell', 'archer', 'down', 'banner', 'smoke']) if (k.indexOf(n) >= 0 && sv.met.indexOf(n) < 0) { sv.met.push(n); Msg.show('met', { txt: 'met.' + n, lv: 2, dur: 9, after: 'q', icon: n === 'archer' ? 'flash' : n === 'curtain' || n === 'down' ? 'dash' : 'book' }); return true; } return false; }
+  const NEW = ['curtain', 'vane', 'mill', 'bell', 'archer', 'down', 'banner', 'smoke'], kinds = def => def.winds.map(w => w.kind).concat(def.devs.map(d => d.kind), def.watchers.map(w => w.kind), def.covers.map(c => c.kind));
+  function markMet(def) { const sv = D(), k = kinds(def); for (const n of NEW) if (k.indexOf(n) >= 0 && sv.met.indexOf(n) < 0) sv.met.push(n); }
+  function firstMet(def) { const sv = D(), k = kinds(def); for (const n of NEW) if (k.indexOf(n) >= 0 && sv.met.indexOf(n) < 0) { sv.met.push(n); Msg.show('met', { txt: 'met.' + n, lv: 2, dur: 9, after: 'q', icon: n === 'archer' ? 'flash' : n === 'curtain' || n === 'down' ? 'dash' : 'book' }); return true; } return false; }
   /* teaching text: moves on only when the thing happened */
   function tutSay() {
-    const S = G.S, run = G.run; if (!S || !run || !Meta.freeFall(run)) { Msg.drop('tut*'); return; } const id = S.def.id, t = Input.touch, P = S.P, w = S.def.winds[0], wall = S.def.solids[0]; G.tutMode = t; if (['1-1', '1-2', '1-3'].indexOf(id) < 0) return;
+    const S = G.S, run = G.run; if (G.guide) { G.tutMode = Input.touch; Msg.drop('tut*'); return; } if (!S || !run || !Meta.freeFall(run)) { Msg.drop('tut*'); return; } const id = S.def.id, t = Input.touch, P = S.P, w = S.def.winds[0], wall = S.def.solids[0]; G.tutMode = t; if (['1-1', '1-2', '1-3'].indexOf(id) < 0) return;
     /* step 0 the new thing, 1 use it, 2 up in the wind, 3 to the door */
     const n = id === '1-1' ? 0 : id === '1-2' ? (S.devs[0].used ? 2 : 0) : wall && P.x > wall.x + 8 ? 2 : S.links.s0 || P.hidden ? 1 : 0, done = n > 0, high = P.y < S.def.door.y1 - 30 && (id === '1-1' ? S.t > 60 : n === 2 && !!w && P.x > w.x), h = G.habit, st = high ? 'tut.1-1.go' : id === '1-3' && n === 2 ? 'tut.1-1' : 'tut.' + id + (done ? wall || id !== '1-3' ? '.go' : '.go2' : run.fails > 0 ? '.fail' : '');
     if (!done && !high && h.n >= C.STUBBORN && (h.k === 'down' || h.k === 'left')) { Msg.show('tut', { txt: 'tut.stub.' + (h.k === 'down' ? 'up' : 'right'), lv: 2, dur: 0, keys: [h.k === 'down' ? 'up' : 'right'] }); return; }
     const keys = [high ? 'right' : n === 2 || id === '1-1' ? 'up' : n === 1 ? 'right' : id === '1-2' ? 'dash' : 'down']; Msg.show('tut', { txt: TK(st, t), lv: 2, dur: 0, keys: keys });
   }
-  G.tutSay = tutSay; G.canSkip = () => !!G.run && G.state === 'play' && !G.run.done && Meta.freeFall(G.run);
-  G.skip = () => { if (!G.canSkip()) return; if (G.skipAsk > 0) { G.skipAsk = 0; G.run.tut = false; G.run.assist = 0; D().tut = true; Store.commit(); Msg.drop('tut*'); G.sfx('uiToggle'); } else { G.skipAsk = 3; G.sfx('uiToggle'); } };
+  G.tutSay = tutSay; G.canSkip = () => !!G.run && G.state === 'play' && !G.run.done && (!!G.guide || Meta.freeFall(G.run));
+  /* the world stands and waits for one key (a script of the tests flies by itself) */
+  const standing = () => !!G.guide && G.guide.on && !G.script && G.phase === 'fly'; G.standing = standing;
+  G.skip = () => { if (!G.canSkip()) return; if (G.skipAsk > 0) { G.skipAsk = 0; G.run.tut = false; G.run.assist = 0; D().tut = true; /* no lesson stops the world again, unless they are asked for in the settings */ D().free = true; D().show = []; if (G.guide) { G.guide = null; G.waitT = 0; Input.unlatch(); if (G.phase === 'fly') G.resume = .5; Msg.show('q', { txt: 'q.' + G.S.def.id, dur: 4 }); } Store.commit(); Msg.drop('tut*'); G.sfx('uiToggle'); } else { G.skipAsk = 3; G.sfx('uiToggle'); } };
 
   /* ---- what happened in this tick ---- */
   function onEvents(S) {
@@ -2615,11 +2740,11 @@ const Game = (function () {
   function cleared(S) {
     const run = G.run, sv = D(), wasTut = !sv.tut, b = Meta.bank(sv, run, S); G.cleared = b; View.floats.length = 0; G.phase = 'clear'; G.phT = 0; G.stay = 0; G.habit = { n: 0, k: '' }; Store.commit(); Store.flush(); /* rooms are seconds apart; a closed tab loses nothing */ Msg.clear(); G.sfx(b.stamp ? 'stamp' : 'clear', { delay: .1, m: b.stamp ? sv.stamps.filter(q => q[0] === b.id[0]).length - 1 : 0 });
     const L = View.L, cx = L.ox + L.rw / 2, cy = L.oy + L.rh * .42; Vfx.burst('seal', cx, cy, { tx: View.env.hud.seal.x, ty: View.env.hud.seal.y, n: b.seals }); if (b.stamp) { Vfx.burst('stamp', cx, cy, { r: clamp(55 * L.k, 28, 60), col: PALETTE.region[+b.id[0] - 1] }); View.flash('stamp'); View.slowFor('stamp'); View.hit('stamp'); } if (b.region >= 0) View.impact('stamp', C.ROOM_W / 2, C.ROOM_H * .42);
-    if (wasTut && sv.tut) Msg.show('done', { txt: 'tut.done', lv: 3, dur: 4, icon: 'check' }); if (b.life) { View.pop('L'); Msg.show('life', { txt: 'life.up', lv: 1, dur: 3, icon: 'life' }); }
+    const taught = !!G.guide; if ((taught || wasTut) && sv.tut && !Guide.left(sv).length) Msg.show('done', { txt: 'tut.done', lv: 3, dur: 4, icon: 'check' }); if (b.life) { View.pop('L'); Msg.show('life', { txt: 'life.up', lv: 1, dur: 3, icon: 'life' }); }
     if (b.opened) { sv.pend = sv.pend.filter(q => q !== 'open' + b.opened); Msg.show('open', { txt: 'region.open', v: { n: T('reg.' + (b.opened - 1)) }, lv: 3, dur: 4.5, icon: 'league' }); } if (b.region >= 0) { G.sfx(b.opened ? 'unlock' : 'region', { delay: .35 }); Vfx.burst('region', W / 2, H * .3, { col: PALETTE.region[run.region] }); Vfx.burst('confetti', W / 2, H * .2, { w: W }); }
   }
   /* 30 s without anything new in a lesson, even without a fall: the same room, one step easier, no charge */
-  const canHelp = () => { const run = G.run; return Meta.freeFall(run) && run.assist < Rooms.make(Meta.cur(run).id, 'A', 0).assists; };
+  const canHelp = () => { const run = G.run; return !G.guide && Meta.freeFall(run) && run.assist < Rooms.make(Meta.cur(run).id, 'A', 0).assists; };
   function help() { G.run.assist++; G.roomT = 0; G.still = -9; G.stay = 1; Msg.clear(); G.go('play', { kind: 'room', pre: () => { enterRoom(); Msg.show('free', { txt: 'tut.assist', lv: 3, dur: 2.4, icon: 'reset' }); } }); }
   function fell(S) {
     const run = G.run, u = G.use, q = ['up', 'down', 'left', 'right'].find(k => u.t > 20 && u[k] > u.t * .7) || ''; G.habit = q && q === G.habit.k ? { n: G.habit.n + 1, k: q } : { n: q ? 1 : 0, k: q }; const a0 = run.assist, f = Meta.fall(D(), run, S); G.phase = 'fall'; G.phT = 0; G.stay = 1; G.fallen = f; Msg.clear(); Store.commit();
@@ -2646,8 +2771,8 @@ const Game = (function () {
 
   /* ---- time ---- */
   G.tick = () => {
-    const S = G.S, inp = G.script ? G.script(S) || HOLD : Input.take(), u = G.use; G.lastInp = inp; advanceSim(S, inp); G.ticks++; u.t++; if (inp.iy < 0) u.up++; if (inp.iy > 0) u.down++; if (inp.ix < 0) u.left++; if (inp.ix > 0) u.right++; if (S.t % 15 === 0 && Meta.freeFall(G.run)) tutSay(); const p = S.P.pit < -.5; if (p && !G.floating) G.sfx('float'); G.floating = p; onEvents(S); S.ev.length = 0; const pg = S.nl + '|' + Math.floor(S.maxX / 60); if (pg !== G.prog) { G.prog = pg; G.still = 0; } else G.still += C.DT; if (!S.out && G.still > C.TIP_AFTER && !G.trans && canHelp()) help();
-    if (!S.out && !Meta.freeFall(G.run) && G.stuck() && !G.told) { G.told = true; Msg.show('hint', { txt: 'h.' + S.def.id, lv: 2, dur: 9, icon: 'book' }); } if (!G.stuck()) G.told = false;
+    const S = G.S, q = !G.script && G.guide, was = q && q.on, inp = G.script ? G.script(S) || HOLD : q ? Guide.next(q, S, G.pad || Input.pad(), G.rt) : Input.take(), u = G.use; if (q) { Input.unlatch(); if (!inp) { if (!was) { Input.anchor(); G.sfx(q.keep ? 'uiToggle' : 'dashReady'); } return false; } if (was) { G.resume = 0; G.slowV = 1; } } G.lastInp = inp; advanceSim(S, inp); G.ticks++; u.t++; if (inp.iy < 0) u.up++; if (inp.iy > 0) u.down++; if (inp.ix < 0) u.left++; if (inp.ix > 0) u.right++; if (S.t % 15 === 0 && Meta.freeFall(G.run)) tutSay(); const p = S.P.pit < -.5; if (p && !G.floating) G.sfx('float'); G.floating = p; onEvents(S); S.ev.length = 0; const pg = S.nl + '|' + Math.floor(S.maxX / 60); if (pg !== G.prog) { G.prog = pg; G.still = 0; } else G.still += C.DT; if (!S.out && G.still > C.TIP_AFTER && !G.trans && canHelp()) help();
+    if (!S.out && !G.guide && !Meta.freeFall(G.run) && G.stuck() && !G.told) { G.told = true; Msg.show('hint', { txt: 'h.' + S.def.id, lv: 2, dur: 9, icon: 'book' }); } if (!G.stuck()) G.told = false;
   };
   /* the living picture behind the title: the plane takes the column, then the tailwind, with one dash. A real flight in the real Sim */
   const DEMO_IN = { ix: 0, iy: 0, dash: false }, world = () => G.S || G.demo;
@@ -2658,20 +2783,23 @@ const Game = (function () {
     if (Input.touch !== G.tutMode && G.state === 'play') tutSay(); let dt = 0, S = G.S; const live = G.state === 'play' && S && !busy();
     if (live) {
       let r = rt; if (View.stop > 0) { const u = Math.min(View.stop, r); View.stop -= u; r -= u; } if (View.slowT > 0) View.slowT -= r; if (G.resume > 0) G.resume = Math.max(0, G.resume - r);
-      const want = G.phase === 'fly' && S.slow ? FX.slow.lock.scale : View.slowT > 0 ? View.slowScale : G.resume > 0 ? 1 - .75 * (G.resume / .5) : 1; G.slowV += (want - G.slowV) * (1 - Math.exp(-r / .05)); if (Math.abs(want - G.slowV) < .01) G.slowV = want; dt = r * G.slowV; G.phT += G.phase === 'fly' ? dt : r;
+      const want = G.phase === 'fly' && S.slow ? FX.slow.lock.scale : View.slowT > 0 ? View.slowScale : G.resume > 0 ? 1 - .75 * (G.resume / .5) : 1; G.slowV += (want - G.slowV) * (1 - Math.exp(-r / .05)); if (Math.abs(want - G.slowV) < .01) G.slowV = want; dt = r * G.slowV; G.phT += G.phase === 'fly' ? (standing() ? 0 : dt) : r;
       if (G.phase === 'enter') { if (G.phT >= C.ENTER_T) { G.phase = 'fly'; G.phT = 0; Input.unlatch(); } }
+      else if (standing()) { /* asked at once, whatever the frame rate; until the key comes no clock of the world moves */ G.acc = 0; dt = 0; G.resume = 0; if (G.tick() !== false) dt = C.DT; }
       else if (G.phase === 'fly' && G.waitT > 0 && !G.script && !Input.any()) { /* a lesson: time to read, up to the first key */ G.waitT -= r; G.acc = 0; }
-      else if (G.phase === 'fly') { G.waitT = 0; G.roomT += dt; G.acc += dt; let n = 0; while (G.acc >= C.DT - 1e-9 && G.phase === 'fly') { G.acc -= C.DT; if (n++ >= C.STEP_MAX + 1) { G.acc = 0; break; } G.tick(); if (View.stop > 0) { G.acc = Math.min(G.acc, C.DT * .5); break; } } }
+      else if (G.phase === 'fly') { G.waitT = 0; G.roomT += dt; G.acc += dt; let n = 0; while (G.acc >= C.DT - 1e-9 && G.phase === 'fly') { G.acc -= C.DT; if (n++ >= C.STEP_MAX + 1) { G.acc = 0; break; } if (G.tick() === false) { G.acc = 0; break; } if (View.stop > 0) { G.acc = Math.min(G.acc, C.DT * .5); break; } } }
       else if (G.phase === 'clear') { if (G.phT >= (G.cleared && G.cleared.region >= 0 ? 2 : G.cleared && G.cleared.stamp ? 1.3 : C.CLEAR_T) && !G.trans) onward(); }
       else if (G.phase === 'fall' && G.phT >= C.FALL_T && !G.trans) { if (G.fallen && G.fallen.over) setState('over'); else enterRoom(); }
     } else if (!S && G.demo) { dt = rt; G.demoP += rt; if (G.demo.out) { if (G.demoP > .15) nextDemo(); } else { G.demoA += rt; let n = 0; while (G.demoA >= C.DT && !G.demo.out && n++ < 6) { G.demoA -= C.DT; demoTick(G.demo); } if (n > 6) G.demoA = 0; if (G.demo.out) G.demoP = 0; } } else if (G.state !== 'pause' && G.state !== 'settings' && G.state !== 'boot') dt = G.state === 'play' ? 0 : rt;
-    if (G.state !== 'boot') { View.scene(!G.S); S = world(); const demo = !G.S, run = G.run, ph = demo ? (G.demo && G.demo.out ? 'exit' : 'fly') : G.phase, dur = ph === 'enter' ? C.ENTER_T : ph === 'clear' ? C.CLEAR_T : C.FALL_T, pt = demo ? G.demoP : G.phT; View.fill(S, { phase: ph, p: clamp(pt / dur, 0, 1), dt: dt, rt: rt, inp: demo ? DEMO_IN : G.script ? G.lastInp || HOLD : Input.held(), demo: demo, screen: ['play', 'pause', 'over', 'title', 'pick'].indexOf(G.state) >= 0 ? G.state : 'menu', loop: run ? run.loop : 1, lerp: ph === 'fly' ? clamp((demo ? G.demoA : G.acc) / C.DT, 0, 1) : 0, folds: run ? run.folds : [], ghost: D().acc.ghost && !demo, slow: S && S.slow && live ? 1 - G.slowV : 0 }); View.safe('update', () => Vfx.update(dt, View.env)); }
-    const pv = View.env.plane; Sound.mood({ on: G.state !== 'boot' && G.state !== 'pause', region: View.env.region, wind: G.S && live ? Math.min(1, Math.hypot(pv.wx, pv.wy) / 140) : .15, speed: G.S && live ? pv.sn : 0 }); Sound.pump(); if (G.state !== 'pause' && G.state !== 'settings') Msg.update(rt);
+    if (G.state !== 'boot') { View.scene(!G.S); S = world(); const demo = !G.S, run = G.run, ph = demo ? (G.demo && G.demo.out ? 'exit' : 'fly') : G.phase, dur = ph === 'enter' ? C.ENTER_T : ph === 'clear' ? C.CLEAR_T : C.FALL_T, pt = demo ? G.demoP : G.phT; View.fill(S, { phase: ph, p: clamp(pt / dur, 0, 1), dt: dt, rt: rt, inp: demo ? DEMO_IN : G.script ? G.lastInp || HOLD : G.guide ? guideInp() : Input.held(), still: !demo && live && standing(), guide: !demo && !G.script && G.phase === 'fly' ? G.guide : null, demo: demo, screen: ['play', 'pause', 'over', 'title', 'pick'].indexOf(G.state) >= 0 ? G.state : 'menu', loop: run ? run.loop : 1, lerp: ph === 'fly' ? clamp((demo ? G.demoA : G.acc) / C.DT, 0, 1) : 0, folds: run ? run.folds : [], ghost: D().acc.ghost && !demo, slow: S && S.slow && live ? 1 - G.slowV : 0 }); View.safe('update', () => Vfx.update(dt, View.env)); }
+    const pv = View.env.plane; Sound.mood({ on: G.state !== 'boot' && G.state !== 'pause', region: View.env.region, wind: G.S && live ? Math.min(1, Math.hypot(pv.wx, pv.wy) / 140) : .15, speed: G.S && live ? pv.sn : 0 }); Sound.pump(); if (G.state !== 'pause' && G.state !== 'settings' && !(live && standing())) Msg.update(rt);
   };
+  /* what the plane really gets, for the glide line: while the world stands, the key it waits for */
+  const guideInp = () => { const g = G.guide, st = g.steps[g.i]; return st && (g.on || g.run) ? (st.key === 'dash' ? Guide.DASH : Guide.KEY[st.key]) : HOLD; };
   /* ---- picture ---- */
   G.render = () => {
-    if (!ctx || !View.L) return; const S = world(), st = G.state; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1; UI.begin(ctx, W, H, G.rt, View.env.rt); if (st === 'boot') { Screens.draw(ctx, 'boot'); return; } View.world(S);
-    if (G.S && G.run && st !== 'ending' && !(G.ret === 'title' && ['codex', 'rank'].indexOf(st) >= 0)) { View.safe('marks', () => View.marks(G.S)); if (st === 'play') View.safe('prompts', () => View.prompts(G.S, G.run)); if (st !== 'pick') View.safe('hud', () => View.hud(G.S, G.run)); if (st === 'play') { View.safe('band', () => View.band(G.S, G.run)); View.safe('deck', () => View.deck(G.S, G.run)); View.safe('center', center); } else UI.block(); }
+    if (!ctx || !View.L) return; const S = world(), st = G.state; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1; UI.begin(ctx, W, H, G.rt, View.env.rt); if (st === 'boot') { Screens.draw(ctx, 'boot'); return; } View.world(S); const still = st === 'play' && standing();
+    if (G.S && G.run && st !== 'ending' && !(G.ret === 'title' && ['codex', 'rank'].indexOf(st) >= 0)) { if (st === 'play' && G.guide && !G.script) View.safe('dim', () => View.dim(G.S, G.guide, still)); View.safe('marks', () => View.marks(G.S)); if (st === 'play' && !G.guide) View.safe('prompts', () => View.prompts(G.S, G.run)); if (st !== 'pick') View.safe('hud', () => View.hud(G.S, G.run)); if (st === 'play') { if (!still) View.safe('band', () => View.band(G.S, G.run)); View.safe('deck', () => View.deck(G.S, G.run)); if (G.guide && !G.script && G.phase === 'fly') View.safe('guide', () => View.guide(G.S, G.guide, still)); View.safe('center', center); } else UI.block(); }
     if (st !== 'play') { Screens.draw(ctx, st); if (Msg.cur && st !== 'pause') note(); } View.safe('fxui', () => Vfx.draw(ctx, 'ui', View.env)); View.flashDraw(); if (Input.focus >= UI.hits.length) Input.focus = UI.hits.length - 1;
     const q = G.trans; if (q) { const d = q.kind === 'room' ? (q.out ? FX.time.roomOut : FX.time.roomIn) : FX.time.trans, p = clamp(q.t / d, 0, 1), L = View.L, o = { W: W, H: H, p: q.out ? p : 1 - p, dir: q.out ? 'out' : 'in', kind: q.kind, t: G.rt }; if (q.kind === 'room') { o.rx = L.ox; o.ry = L.oy; o.rw = L.rw; o.rh = L.rh; } View.safe('trans', () => Vfx.transition(ctx, o)); }
   };
@@ -2708,20 +2836,24 @@ window.__PE = (function () {
   /* a run without the menus. room 'r-n' + v put that room first */
   H.start = o => {
     o = o || {}; G.trans = null; G.script = null; const s = Store.data, reg = o.room ? +o.room[0] - 1 : o.region || 0; if (G.state !== 'title') G.set('title'); s.open = Math.max(s.open, reg + 1); s.tut = !o.tut; G.run = Meta.newRun(s, reg, o.seed || 4242); G.stay = 0; G.res = null; G.told1 = {}; G.habit = { n: 0, k: '' }; Board.posted = null; const run = G.run; run.picks = 0; if (o.folds) run.folds = o.folds.slice(); if (o.loop) run.loop = o.loop; if (o.room) { const i = run.queue.findIndex(q => q.id === o.room), q = i >= 0 ? run.queue.splice(i, 1)[0] : { id: o.room, v: 'A' }; q.v = o.v || 'A'; run.queue.unshift(q); if (o.tut) run.rooms = +o.room[2] - 1; } G.enterRoom(); G.set('play'); return G.S; };
+  /* a taught room flown by the guide's own keys up to stop n (keep = let go once on the way) */
+  H.lesson = (id, n, keep) => { const was = G.noGuide; G.noGuide = false; H.start({ room: id, tut: id !== '1-4' }); Store.data.stamps = Store.data.stamps.filter(q => q !== id); Store.data.free = false; G.enterRoom(); G.phase = 'fly'; const pad = G.pad = { up: false, down: false, left: false, right: false, n: { up: 0, down: 0, left: 0, right: 0, dash: 0, tap: 0 } }; let i = 0, held = 0; while (i++ < 4000 && G.guide && G.phase === 'fly') { const g = G.guide, st = g.steps[g.i]; if (g.on && g.i === n && !(keep && !g.keep)) break; if (g.on) { if (G.rt > g.t0 + .3) { Guide.DIRS.forEach(k => { pad[k] = false; }); pad.n[st.key]++; if (st.key !== 'dash') pad[st.key] = true; held = 0; } } else if (keep && g.run && g.i === n && ++held > 9) pad[st.key] = false; G.advance(1 / 60); } G.pad = null; G.noGuide = was; return G.guide; };
   const rich = s => { s.open = 3; s.best = 1234567; s.bestDist = 12345; s.rbest = [12345, 987, 0]; s.runs = 128; s.tut = true; s.seals = 98765; s.stamps = Rooms.IDS.slice(0, 11); s.stats.links = 45678; s.seen = FOLDS.slice(0, 7); s.met = ['curtain', 'vane', 'mill', 'bell', 'archer', 'down', 'banner', 'smoke']; };
   const board = kind => { Board.on = true; Board.seq++; Board.state = kind; const E = []; for (let i = 0; i < 10; i++) E.push({ rank: i + 1, login: 'player' + i, name: i % 3 === 0 ? null : i % 3 === 1 ? 'A very long display name that should not fit ' + i : 'nana' + i, score: 240000 - i * 13700 }); const end = new Date(Date.now() + 5e7).toISOString(); Board.rows = { day: { entries: E, me: { rank: 4, login: 'player3', name: null, score: 198900 }, endsAt: end }, week: { entries: E, me: { rank: null, login: 'me', name: 'me', score: 321 }, endsAt: end } }; return Board; };
   H.board = board;
   /* one line of SCREENS, through the real state functions */
   H.show = name => {
-    const r = SCREENS.find(x => x[0] === name), st = r[1], how = r[2]; G.trans = null; G.script = null; G.run = null; G.S = null; G.res = null; G.ret = 'title'; const s = Store.data = Meta.fresh(); Store.ro = how === 'ro'; Store.bad = false; Board.posted = null; Board.state = 'off'; Msg.clear(true); G.skipAsk = G.quitAsk = 0; Input.reset(); if (st === 'boot') { G.render(); const c = document.getElementById('game').getContext('2d'); UI.begin(c, View.L.W, View.L.H, 1, 0); Screens.draw(c, 'boot'); return r; }
+    const r = SCREENS.find(x => x[0] === name), st = r[1], how = r[2]; G.trans = null; G.script = null; G.run = null; G.pad = null; G.S = null; G.res = null; G.ret = 'title'; const s = Store.data = Meta.fresh(); Store.ro = how === 'ro'; Store.bad = false; Board.posted = null; Board.state = 'off'; Msg.clear(true); G.skipAsk = G.quitAsk = 0; Input.reset(); if (st === 'boot') { G.render(); const c = document.getElementById('game').getContext('2d'); UI.begin(c, View.L.W, View.L.H, 1, 0); Screens.draw(c, 'boot'); return r; }
     if (how !== 'fresh' && how.indexOf('-') < 0) rich(s); if (how === 'full') { s.stamps = Rooms.IDS.slice(); s.ended = true; UPS.forEach(k => { s.up[k] = Meta.upMax(k); }); } G.set('title');
     if (['title', 'codex', 'shop', 'rank', 'settings'].indexOf(st) >= 0) { if (st !== 'title') { G.open(st); if (/^rank/.test(how) && how !== 'rankoff') { board(how === 'rankload' ? 'load' : how === 'rankerr' ? 'err' : 'ok'); if (how === 'rankempty') Board.rows.day = { entries: [], me: null, endsAt: null }; } } }
     else if (st === 'ending') { s.stamps = Rooms.IDS.slice(); H.start({ room: '3-5' }); G.set('ending'); H.step(120); }
     else {
-      const tutR = /^1-[123]/.test(how), room = /^\d-\d/.test(how) ? how.slice(0, 3) : '3-4'; H.start({ room: room, tut: tutR, folds: tutR ? [] : ['twin', 'echo', 'wing'], loop: how === 'deep' ? 3 : 1 }); const S = G.S, run = G.run; if (how === 'deep') { run.rooms = 128; run.seals = 1234; s.up.spare = 2; run.lifeMax = 4; run.lives = 4; S.P.combo = 27; S.P.comboT = 3; } if (how === 'stuck') { run.fails = 3; } H.step(40); G.script = () => ({ ix: 0, iy: -1, dash: false }); H.step(how === '1-3s' ? 60 : 50); if (how === '1-3s') { S.P.hidden = true; S.links.s0 = 1; G.tutSay(); } G.script = null; if (how === 'savefail') { Store.bad = true; Msg.show('fail', { txt: 'save.fail', lv: 4, icon: 'close', dur: 4, stick: true }); }
+      if (/^g/.test(how)) { H.lesson(how.slice(1, 4), +how[5], how[6] === 'k'); H.step(40); if (how[6] === 'h') { /* the right key kept down since before: half accepted */ const k = G.guide.steps[G.guide.i].key; G.pad = { n: Input.n }; G.pad[k] = true; H.step(18); } G.render(); return r; }
+      const was = G.noGuide; G.noGuide = true; const tutR = /^1-[123]/.test(how), room = /^\d-\d/.test(how) ? how.slice(0, 3) : '3-4'; H.start({ room: room, tut: tutR, folds: tutR ? [] : ['twin', 'echo', 'wing'], loop: how === 'deep' ? 3 : 1 }); const S = G.S, run = G.run; if (how === 'deep') { run.rooms = 128; run.seals = 1234; s.up.spare = 2; run.lifeMax = 4; run.lives = 4; S.P.combo = 27; S.P.comboT = 3; } if (how === 'stuck') { run.fails = 3; } H.step(40); G.script = () => ({ ix: 0, iy: -1, dash: false }); H.step(how === '1-3s' ? 60 : 50); if (how === '1-3s') { S.P.hidden = true; S.links.s0 = 1; G.tutSay(); } G.script = null; if (how === 'savefail') { Store.bad = true; Msg.show('fail', { txt: 'save.fail', lv: 4, icon: 'close', dur: 4, stick: true }); }
       if (st === 'pause') G.set('pause'); else if (st === 'pick') { const sw = how.indexOf('swap') === 0; if (sw) { run.folds = ['twin', 'echo', 'wing', 'hover', 'ward']; run.foldMax = 5; run.loop = 2; run.swap = 1; } run.picks = sw ? 0 : how === 'pick4' ? 4 : 1; G.set('pick'); G.offer = ['ink', 'knot', 'tail']; G.sel = how === 'picksel' ? 1 : -1; if (how.indexOf('swapout') === 0) { G.sel = 1; G.take(); if (how === 'swapout2') G.sel = 3; } }
       else if (how === 'clear') { S.P.x = 712; S.P.y = (S.def.door.y0 + S.def.door.y1) / 2; S.P.s = 150; S.P.f = 1; s.stamps = s.stamps.filter(q => q !== S.def.id); H.step(30); } else if (how === 'fall') { S.P.y = 495; S.P.kv = 200; H.step(30); }
       else if (st === 'over') { run.rooms = 23; run.points = 5210; run.links = 88; run.maxCombo = 19; run.seals = 240; S.why = 'dash'; if (how === 'record' || how === 'nosave') { run.bestWas = 5; s.best = 5; } if (how === 'quit') { G.set('pause'); G.quit(); G.quit(); } else { G.closeRun(); G.set('over'); } if (how === 'wait') Board.posted = 'wait'; else if (how !== 'over') Board.posted = { day: '12', week: '1000+' }; if (how === 'nosave') Store.bad = true; }
+      G.noGuide = was;
     }
     H.step(st === 'play' ? 2 : 70); G.render(); return r;
   };

@@ -13,11 +13,12 @@ PAPER ERRANT is a bright, low-poly medieval puzzle flyer. You are a knight's oat
 - After the ending, each lap of the Long Road adds one visible rule, such as breathing fires, an extra hawk or a storm.
 
 ## Game flow
-Title → three teaching rooms (ride a wind, dash a device, hide) → five rooms in each of three regions → a fold choice after the second room and every third room after that → a stamp for each new room → ending at 15 stamps → the Long Road. A fall refolds the plane at the start of the same room; the run ends when no spare paper is left. Seals buy permanent upgrades, opened regions can be used as starting points, and the leaderboard receives one score per run.
+Title → four guided rooms that freeze at the right moment until you press the key shown → five rooms in each of three regions → a fold choice after the second room and every third room after that → a stamp for each new room → ending at 15 stamps → the Long Road. A fall refolds the plane at the start of the same room; the run ends when no spare paper is left. Seals buy permanent upgrades, opened regions can be used as starting points, and the leaderboard receives one score per run.
 
 ## Implementation tips
 - Keep a pure, seeded, fixed-step simulation (60 ticks per second) with no DOM or clock, and let bots with reaction delay and aim error fly hundreds of runs before drawing anything.
 - Write a literal bot that does only what the hint text says. Ours failed the first two rooms: skilled bots knew a left-right trick that the text never mentioned. We changed the physics so that the hint became true.
+- Teach timing by freezing time. A text hint says what to press but not when, and a real player still got stuck on room 1-4. Now the world stops at the exact state where the key matters, and pressing it runs that very input. Letting go of a hold freezes again, and a correct key held early is accepted after half a second.
 - Write lazy bots too. Test every room against a grid of one held direction plus two dash times, and fail the build if any room falls. Repeat it with every pair of upgrades: two harmless folds together reopened a shortcut.
 - Let each bot attempt run until the plane really falls or exits. Ending the check early hid real holes.
 - Give hovering a short budget outside the wind and show it. Unlimited hovering turned puzzles into waiting.
